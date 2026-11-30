@@ -116,14 +116,14 @@ const NE = {
   'This link is not active. Please contact us.':'यो लिंक चलेको छैन। कृपया हामीलाई सम्पर्क गर्नुस्।','No internet. Please try again when connected.':'इन्टरनेट छैन। नेट आएपछि फेरि प्रयास गर्नुस्।',
   'New customer? Request a connection':'नयाँ ग्राहक? सेवा सुरु गर्न अनुरोध गर्नुस्','Your name':'तपाईंको नाम','Phone':'फोन','Area / tole':'ठाउँ / टोल','Landmark':'घर चिन्ने चिनारी','Share my location':'मेरो लोकेसन पठाउनुस्',
   'Location added':'लोकेसन थपियो','Jars package':'जार प्याकेज','Send request':'अनुरोध पठाउनुस्','Thank you! We will call you soon.':'धन्यवाद! हामी छिट्टै फोन गर्छौं।',
-  'Name and phone are required.':'नाम र फोन चाहिन्छ।','Loading…':'लोड हुँदैछ…','Pure water, healthy life':'शुद्ध पानी, स्वस्थ जीवन','Rate':'दर','per jar':'प्रति जार','Already a customer? Use the link we sent you on WhatsApp.':'पहिलेदेखिको ग्राहक? हामीले WhatsApp मा पठाएको लिंक खोल्नुस्।',
-  'Could not send. Please try again.':'पठाउन सकिएन। फेरि प्रयास गर्नुस्।','Reason':'कारण',
+  'Name and phone are required.':'नाम र फोन चाहिन्छ।','Please enter a Nepal phone number (98XXXXXXXX).':'नेपालको फोन नम्बर लेख्नुस् (९८XXXXXXXX)।','Loading…':'लोड हुँदैछ…','Pure water, healthy life':'शुद्ध पानी, स्वस्थ जीवन','Rate':'दर','per jar':'प्रति जार','Already a customer? Use the link we sent you on WhatsApp.':'पहिलेदेखिको ग्राहक? हामीले WhatsApp मा पठाएको लिंक खोल्नुस्।',
+  'Could not send. Please try again.':'पठाउन सकिएन। फेरि प्रयास गर्नुस्।','Request received':'अनुरोध पुग्यो','We will call you soon to start your service. When it is ready, this page will open your order screen by itself.':'सेवा सुरु गर्न हामी छिट्टै फोन गर्छौं। तयार भएपछि यही पेजमा तपाईंको अर्डर गर्ने ठाउँ आफैं खुल्छ।','Request not accepted':'अनुरोध स्वीकार भएन','Send a new request':'नयाँ अनुरोध पठाउनुस्','I am a different / new customer':'म अर्को / नयाँ ग्राहक हुँ','Already a customer on this phone? Open my order page':'यो फोनमा पहिलेदेखि ग्राहक? मेरो अर्डर पेज खोल्नुस्','Check again':'फेरि हेर्नुस्','Reason':'कारण',
   'Keep OZEN on your phone like an app':'OZEN लाई फोनमा एप जस्तै राख्नुस्','Install app':'एप इन्स्टल गर्नुस्','Next time just tap the OZEN icon to order.':'अर्को पटक OZEN आइकन थिचेर मात्र अर्डर गर्नुस्।',
   'On iPhone: open this page in Safari, tap the Share button (square with arrow) at the bottom, then “Add to Home Screen”.':'iPhone मा: यो पेज Safari मा खोल्नुस्, तलको Share बटन (बाकस र तीर) थिच्नुस्, अनि “Add to Home Screen” थिच्नुस्।',
   'On Android: tap ⋮ (top right) in Chrome, then “Install app” or “Add to Home screen”.':'Android मा: Chrome को माथि दायाँ ⋮ थिच्नुस्, अनि “Install app” वा “Add to Home screen” थिच्नुस्।',
-  'Opened inside WhatsApp/Facebook? Tap ⋮ and choose “Open in Chrome” (or Safari) first.':'WhatsApp/Facebook भित्र खुल्यो? पहिले ⋮ थिचेर “Open in Chrome” (वा Safari) छान्नुस्।','Close':'बन्द गर्नुस्'
+  'Samsung Internet: tap ≡ (bottom right), then “Add page to” → “Home screen”.':'Samsung Internet मा: तल दायाँ ≡ थिच्नुस्, अनि “Add page to” → “Home screen” छान्नुस्।','Opened inside WhatsApp/Facebook? Tap ⋮ and choose “Open in Chrome” (or Safari) first.':'WhatsApp/Facebook भित्र खुल्यो? पहिले ⋮ थिचेर “Open in Chrome” (वा Safari) छान्नुस्।','Close':'बन्द गर्नुस्'
 };
-const S = { lang: ls.get('oo_lang', 'ne'), token: null, link: null, qty: 3, when: 'asap', orders: ls.get('oo_orders', []), view: 'order', msg: '', busy: false, geo: null };
+const S = { su: ls.get('oo_signup', null), lang: ls.get('oo_lang', 'ne'), token: null, link: null, qty: 3, when: 'asap', orders: ls.get('oo_orders', []), view: 'order', msg: '', busy: false, geo: null };
 const t = k => S.lang === 'ne' ? (NE[k] || k) : k;
 let db;
 
@@ -146,6 +146,7 @@ function render() {
   if (S.view === 'loading') { r.innerHTML = hero(t('Order drinking water')) + `<main><div class="card center muted">${t('Loading…')}</div></main>`; return; }
   if (S.view === 'bad') { r.innerHTML = hero(t('Order drinking water')) + `<main><div class="card"><div class="alert bad">${t('This link is not active. Please contact us.')}</div>${contact()}<button class="btn ghost" data-a="signup">${t('New customer? Request a connection')}</button></div></main>`; return; }
   if (S.view === 'signup') return renderSignup();
+  if (S.view === 'wait') return renderWait();
   const L = S.link; const rate = +L.rate || 60;
   const mine = S.orders.filter(o => o.token === S.token).slice(0, 8);
   r.innerHTML = hero(`${t('Namaste')}, ${L.name}`, `${t('Package')}: ${L.pkg} ${t('jars')} · ${t('Rate')} ${money(rate)} ${t('per jar')}`) + `<main>
@@ -162,24 +163,34 @@ function render() {
    </div>
    ${mine.length ? `<div class="card"><h2>${t('My orders')}</h2>${mine.map(o => `<div class="ord"><div><b>${o.qty} ${t('jars')}</b> · ${when(o.when)}<div class="small muted">${fmt(o.at)}${o.partner && o.status === 'accepted' ? ` · ${esc(o.partner)} ${t('will deliver')}` : ''}${o.reason ? ` · ${t('Reason')}: ${esc(o.reason)}` : ''}</div>
      ${o.status === 'new' ? `<button class="link small" data-a="cancel" data-id="${o.id}">${t('Cancel')}</button>` : ''}</div><span class="st ${o.status}">${statusLabel(o)}</span></div>`).join('')}</div>` : ''}
-   <div class="card">${contact()}</div>${installCard()}</main>`;
+   <div class="card">${contact()}</div>${installCard()}<p class="center"><button class="link small" data-a="signup">${t('I am a different / new customer')}</button></p></main>`;
 }
 // ---- install as an app (Android: real install prompt; iPhone: show the two taps) ----
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (S.view === 'order') render(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (S.view !== 'loading') render(); });
 window.addEventListener('appinstalled', () => { deferredPrompt = null; S.installed = true; render(); });
 const isStandalone = () => (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isSamsung = () => /SamsungBrowser/i.test(navigator.userAgent);
 const inApp = () => /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
 function installCard() {
   if (isStandalone() || S.installed) return '';
   return `<div class="card center"><h2>📲 ${t('Keep OZEN on your phone like an app')}</h2>
     <p class="small muted" style="margin:0 0 6px">${t('Next time just tap the OZEN icon to order.')}</p>
     <button class="btn" data-a="install">${t('Install app')}</button>
-    ${S.showHow ? `<div class="alert" style="text-align:left">${inApp() ? t('Opened inside WhatsApp/Facebook? Tap ⋮ and choose “Open in Chrome” (or Safari) first.') + '<br><br>' : ''}${isIOS() ? t('On iPhone: open this page in Safari, tap the Share button (square with arrow) at the bottom, then “Add to Home Screen”.') : t('On Android: tap ⋮ (top right) in Chrome, then “Install app” or “Add to Home screen”.')}</div>` : ''}</div>`;
+    ${S.showHow ? `<div class="alert" style="text-align:left">${inApp() ? t('Opened inside WhatsApp/Facebook? Tap ⋮ and choose “Open in Chrome” (or Safari) first.') + '<br><br>' : ''}${isIOS() ? t('On iPhone: open this page in Safari, tap the Share button (square with arrow) at the bottom, then “Add to Home Screen”.') : isSamsung() ? t('Samsung Internet: tap ≡ (bottom right), then “Add page to” → “Home screen”.') : t('On Android: tap ⋮ (top right) in Chrome, then “Install app” or “Add to Home screen”.')}</div>` : ''}</div>`;
+}
+function renderWait() {
+  const r = S.su || {}; const bad = r.status === 'rejected';
+  $('#root').innerHTML = hero(bad ? t('Request not accepted') : t('Request received'), r.name || '') + `<main><div class="card">
+   ${bad ? `<div class="alert bad">${esc(r.reason || '')}</div>` : `<div class="alert ok">${t('We will call you soon to start your service. When it is ready, this page will open your order screen by itself.')}</div>`}
+   ${bad ? `<button class="btn" data-a="signupNew">${t('Send a new request')}</button>` : `<button class="btn ghost" data-a="checkSu">${t('Check again')}</button>`}
+   </div>${installCard()}${S.token ? `<p class="center"><button class="link small" data-a="myOrder">${t('Already a customer on this phone? Open my order page')}</button></p>` : ''}</main>`;
 }
 function renderSignup() {
+  if (!S.formAt) S.formAt = Date.now();
   $('#root').innerHTML = hero(t('New customer? Request a connection'), t('Already a customer? Use the link we sent you on WhatsApp.')) + `<main><div class="card">
+   <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden"><label for="sw2">Website</label><input id="sw2" tabindex="-1" autocomplete="off"></div>
    <label for="sn">${t('Your name')}</label><input id="sn" maxlength="60" autocomplete="name">
    <label for="sp">${t('Phone')}</label><input id="sp" type="tel" inputmode="tel" maxlength="15" autocomplete="tel">
    <label for="sa">${t('Area / tole')}</label><input id="sa" maxlength="60">
@@ -188,7 +199,8 @@ function renderSignup() {
    <label for="sk">${t('Jars package')}</label><select id="sk">${[1, 2, 3, 4, 5, 6, 9, 12, 15].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select>
    <label for="sx">${t('Note (optional)')}</label><textarea id="sx" maxlength="300"></textarea>
    ${S.msg ? `<div class="alert ${S.msg.ok ? 'ok' : 'bad'}">${esc(S.msg.text)}</div>` : ''}
-   <button class="btn" data-a="sendSignup" ${S.busy ? 'disabled' : ''}>${S.busy ? t('Sending…') : t('Send request')}</button></div></main>`;
+   <button class="btn" data-a="sendSignup" ${S.busy ? 'disabled' : ''}>${S.busy ? t('Sending…') : t('Send request')}</button></div>${installCard()}
+   ${S.token ? `<p class="center"><button class="link small" data-a="myOrder">${t('Already a customer on this phone? Open my order page')}</button></p>` : ''}</main>`;
 }
 async function refreshOrders() {
   // read the latest status of this phone's own orders (each by its random id)
@@ -217,10 +229,21 @@ async function sendSignup() {
   const v = id => ($('#' + id).value || '').trim();
   const name = v('sn'), phone = v('sp').replace(/[^\d+]/g, '');
   if (!name || phone.length < 7) { S.msg = { ok: false, text: t('Name and phone are required.') }; return renderSignup(); }
+  if (!/^(\+?977)?(9[5-8]\d{8}|0[1-9]\d{5,8})$/.test(phone)) { S.msg = { ok: false, text: t('Please enter a Nepal phone number (98XXXXXXXX).') }; return renderSignup(); }
+  // spam guard: a hidden box only robots fill, a form sent too fast, or many sends from one phone
+  const fake = () => { S.msg = { ok: true, text: t('Thank you! We will call you soon.') }; return renderSignup(); };
+  if (v('sw2') || Date.now() - (S.formAt || 0) < 4000) return fake();
+  let sent = []; try { sent = JSON.parse(localStorage.getItem('oz_su') || '[]').filter(x => x > Date.now() - 864e5); } catch (e) {}
+  if (sent.length >= 3) return fake();
   if (!navigator.onLine) { S.msg = { ok: false, text: t('No internet. Please try again when connected.') }; return renderSignup(); }
   S.busy = true; renderSignup();
   const data = { kind: 'signup', status: 'new', name: name.slice(0, 60), phone: phone.slice(0, 15), area: v('sa').slice(0, 60), address: v('sl').slice(0, 120), pkg: +v('sk') || 3, note: v('sx').slice(0, 300), lat: S.geo ? S.geo[0] : null, lng: S.geo ? S.geo[1] : null, at: Date.now() };
-  try { await db.collection('requests').doc().set(data); S.msg = { ok: true, text: t('Thank you! We will call you soon.') }; }
+  try {
+    const ref = db.collection('requests').doc(); await ref.set(data);
+    try { localStorage.setItem('oz_su', JSON.stringify([...sent, Date.now()])); } catch (e) {}
+    S.su = { id: ref.id, name: data.name, status: 'new', at: data.at }; ls.set('oo_signup', S.su);
+    S.busy = false; S.view = 'wait'; return render();
+  }
   catch (e) { console.error(e); S.msg = { ok: false, text: t('Could not send. Please try again.') }; }
   S.busy = false; renderSignup();
 }
@@ -237,6 +260,9 @@ document.addEventListener('click', async e => {
     else { S.showHow = true; render(); }
   }
   if (a === 'signup') { S.view = 'signup'; S.msg = ''; render(); }
+  if (a === 'signupNew') { S.su = null; ls.set('oo_signup', null); S.view = 'signup'; S.msg = ''; render(); }
+  if (a === 'myOrder') { location.href = location.pathname + '?me'; }
+  if (a === 'checkSu') { await checkSignup(); if (S.view === 'wait') render(); }
   if (a === 'sendSignup') sendSignup();
   if (a === 'geo' && navigator.geolocation) navigator.geolocation.getCurrentPosition(p => { S.geo = [+p.coords.latitude.toFixed(6), +p.coords.longitude.toFixed(6)]; renderSignup(); }, () => {}, { enableHighAccuracy: true, timeout: 15000 });
   if (a === 'cancel') {
@@ -246,13 +272,31 @@ document.addEventListener('click', async e => {
   }
 });
 function loadScript(src) { return new Promise((res, rj) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rj; document.head.appendChild(s); }); }
+// a new customer's request: once a partner adds them, the request carries their own order link
+async function checkSignup() {
+  if (!S.su || !S.su.id || !db) return;
+  try {
+    const d = await db.collection('requests').doc(S.su.id).get(); if (!d.exists) return;
+    const x = d.data(); S.su.status = x.status; S.su.reason = x.reason || ''; ls.set('oo_signup', S.su);
+    if (x.status === 'accepted' && x.link) {
+      ls.set('oo_token', x.link); ls.set('oo_signup', null); S.su = null; S.token = x.link;
+      const l = await db.collection('customerLinks').doc(x.link).get();
+      if (l.exists && l.data().active !== false) { S.link = l.data(); S.qty = Math.max(1, Math.min(30, +S.link.pkg || 3)); S.view = 'order'; render(); refreshOrders(); }
+    } else if (S.view === 'wait') render();
+  } catch (e) { console.error(e); }
+}
 async function boot() {
   document.documentElement.lang = S.lang;
   const q = new URLSearchParams(location.search);
   if (q.get('c')) { ls.set('oo_token', q.get('c')); history.replaceState(null, '', location.pathname); }
   S.token = ls.get('oo_token', null);
-  if (!S.token || q.has('new')) { S.view = 'signup'; }
-  else S.view = 'loading';
+  const fresh = q.has('new');
+  if (fresh) S.view = 'signup';
+  else if (S.token && q.has('me')) S.view = 'loading';
+  else if (S.su && S.su.id) S.view = 'wait';
+  else if (S.token) S.view = 'loading';
+  else S.view = 'signup';
+  if (q.has('me') || fresh) history.replaceState(null, '', location.pathname);
   render();
   if (!window.firebase) {
     const v = '10.12.2';
@@ -260,6 +304,7 @@ async function boot() {
     await loadScript(`https://cdn.jsdelivr.net/npm/firebase@${v}/firebase-firestore-compat.js`);
   }
   firebase.initializeApp(CFG); db = firebase.firestore();
+  if (S.view === 'wait') { await checkSignup(); if (S.view === 'wait') { render(); setInterval(async () => { await checkSignup(); }, 60000); } return; }
   if (S.view === 'signup') return;
   try {
     const d = await db.collection('customerLinks').doc(S.token).get();
