@@ -2999,6 +2999,7 @@ function vAna() {
 
 /* ---- old PET jars and damaged jars ---- */
 function vJarx() {
+  ensureAllMoves();
   const st = stockDoc(); const ms = allOf('moves').filter(m => !m.void && ['oldBuy', 'oldSell', 'damage'].includes(m.type)).sort((a, b) => b.at - a.at);
   const olds = ms.filter(m => m.type !== 'damage'), dmg = ms.filter(m => m.type === 'damage');
   const CAUSE = { customer: 'Broken at customer', delivery: 'Broken during our delivery', warehouse: 'Broken in warehouse', other: 'Other' };
@@ -4135,7 +4136,7 @@ async function boot() {
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- automatic update: when a new index.html is uploaded to GitHub, every open app switches to it by itself ----
-const BUILD = '2026-11-30a';
+const BUILD = '2026-12-02a';
 async function checkUpdate() {
   if (DEMO || !/^https?:$/.test(location.protocol) || !navigator.onLine) return;
   try {
