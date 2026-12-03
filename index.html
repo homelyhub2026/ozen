@@ -1659,6 +1659,7 @@ function render() {
   if (DEMO && !P.practice) return renderSetupNeeded();
   if (DEMO && !P.demoMe) return renderDemoPick();
   if (!S.loaded) { app.innerHTML = `<div class="loginwrap"><div class="login">${BRANDHEAD()}<p class="tag">${t('Loading…')}</p></div></div>`; return; }
+  bgLoadAll();
   const s = settings(); const m = me();
   const pages = ['home', 'customers', 'orders', 'stock', 'cash', 'more'];
   const names = { home: 'Home', customers: 'Customers', orders: 'Orders', stock: 'Stock', cash: 'Cash', more: 'More' };
@@ -1870,6 +1871,20 @@ async function loadOlder(col) {
   catch (e) { toast(e.message); }
 }
 
+// Every page sees the full history: once the app is open, all orders, stock moves and money entries are
+// fetched in the background (the live listeners only carry the newest ones). Refreshed at most once an hour;
+// a page that needs it sooner still calls its own loader.
+const LOADING = () => `<div class="empty" style="padding:28px 10px">${t('Loading all records…')}</div>`;
+async function bgLoadAll() {
+  if (DEMO || !navigator.onLine || R.bgLoading || (R.bgAt && R.bgAt > Date.now() - 60 * 60000)) return;
+  R.bgLoading = true;
+  try {
+    const [o, m, x] = await Promise.all([S.store.allOf('orders'), S.store.allOf('moves'), S.store.allOf('txs')]);
+    R.extra.orders = o; R.extra.moves = m; R.extra.txs = x; const n = Date.now();
+    R.allOrdAt = n; R.allMovAt = n; R.allTxsAt = n; R.bgAt = n;
+  } catch (e) { R.bgAt = Date.now() - 50 * 60000; }  // try again in ~10 minutes
+  R.bgLoading = false; render();
+}
 async function ensureAllMoves() {
   if (DEMO || R.allMovAt > Date.now() - 10 * 60000 || R.movLoading) return;
   R.movLoading = true; try { R.extra.moves = await S.store.allOf('moves'); R.allMovAt = Date.now(); } catch (e) {} R.movLoading = false; render();
@@ -1913,6 +1928,7 @@ function delSort(a, b) {
 function vOrders() {
   const delView = R.ofilter === 'delivered';
   if (delView) ensureAllOrders();
+  const wait = delView && !DEMO && !R.allOrdAt;
   let os = delView ? delFiltered() : allOf('orders').filter(o => R.ofilter === 'all' ? o.status !== 'cancelled' : o.status === R.ofilter);
   if (R.omine) os = os.filter(o => (o.status === 'pending' ? o.assigned : o.deliveredBy) === me().id);
   if (!delView) os.sort((a, b) => R.ofilter === 'pending' ? a.at - b.at : (b.deliveredAt || b.at) - (a.deliveredAt || a.at));
@@ -1929,8 +1945,8 @@ function vOrders() {
       <select data-act="dSort" class="btn ghost sm"><option value="date" ${R.dSort !== 'bill' ? 'selected' : ''}>${t('Order: by date & time')}</option><option value="bill" ${R.dSort === 'bill' ? 'selected' : ''}>${t('Order: by bill no. (day by day, Invoice then Chalan)')}</option><option value="num" ${R.dSort === 'num' ? 'selected' : ''}>${t('Order: bill no. only (all Invoices 1, 2, 3…, then Chalans)')}</option></select>
       <select data-act="dDir" class="btn ghost sm"><option value="desc" ${R.dDir !== 'asc' ? 'selected' : ''}>${t('Newest on top')}</option><option value="asc" ${R.dDir === 'asc' ? 'selected' : ''}>${t('Oldest on top')}</option></select>
       <select data-act="dSer" class="btn ghost sm"><option value="">${t('All bills')}</option><option value="inv" ${R.dSer === 'inv' ? 'selected' : ''}>${t('Invoice only')}</option><option value="chl" ${R.dSer === 'chl' ? 'selected' : ''}>${t('Chalan only')}</option><option value="none" ${R.dSer === 'none' ? 'selected' : ''}>${t('No bill no. yet')}</option></select></div>
-    <div class="dsum"><span><b>${sum.n}</b> ${t('deliveries')}</span><span><b>${sum.j}</b> ${t('jars')}</span><span>${t('Bill')} <b>${money(sum.b)}</b></span><span>${t('Collected')} <b>${money(sum.p)}</b></span>${sum.b - sum.p > 0 ? `<span class="bad">${t('Unpaid')} <b>${money(sum.b - sum.p)}</b></span>` : ''}</div>
-    ${!DEMO && !R.allOrdAt ? `<div class="small muted">${t('Loading all records…')}</div>` : ''}</div>` : '';
+    <div class="dsum"${wait ? ' style="display:none"' : ''}><span><b>${sum.n}</b> ${t('deliveries')}</span><span><b>${sum.j}</b> ${t('jars')}</span><span>${t('Bill')} <b>${money(sum.b)}</b></span><span>${t('Collected')} <b>${money(sum.p)}</b></span>${sum.b - sum.p > 0 ? `<span class="bad">${t('Unpaid')} <b>${money(sum.b - sum.p)}</b></span>` : ''}</div>
+    </div>` : '';
   return `<h2 class="row"><span class="grow">${t('Orders')}</span><button class="btn sm" data-act="orderForm">+ ${t('New order')}</button></h2>
   ${reqList()}
   ${need ? `<div class="alert ${need > st.filled ? 'bad' : 'ok'} small">${tf('Pending orders need {a} jars · filled in stock {b}', { a: need, b: st.filled })}</div>` : ''}
@@ -1938,7 +1954,7 @@ function vOrders() {
   ${filters}
   <label class="row small" style="margin:10px 2px"><input type="checkbox" data-act="omine" ${R.omine ? 'checked' : ''}> ${t('Mine only')}</label>
   ${delView ? `<p class="small muted" style="margin:-4px 2px 8px">${t('Tap a delivery to see its bill, edit or undo it.')}</p>` : ''}
-  <div class="list">${os.length ? os.map(orderRow).join('') : `<div class="empty">${t(R.ofilter === 'pending' ? 'No pending orders' : 'No orders')}</div>`}</div>${R.ofilter === 'all' ? moreBtn('orders') : ''}`;
+  ${wait ? LOADING() : ''}<div class="list"${wait ? ' style="display:none"' : ''}>${os.length ? os.map(orderRow).join('') : `<div class="empty">${t(R.ofilter === 'pending' ? 'No pending orders' : 'No orders')}</div>`}</div>${R.ofilter === 'all' ? moreBtn('orders') : ''}`;
 }
 function reqList() {
   if (!S.requests.length) return '';
@@ -2410,7 +2426,7 @@ function vMoney() {
   const head = MONEY_HEAD(acc); const numCols = acc ? [7, 8] : [7];
   return `<button class="btn ghost sm" data-act="go" data-p="cash">← ${t('Cash')}</button>
   <h2>📒 ${t('Money history')}</h2>
-  ${!DEMO && !R.allTxsAt ? `<div class="alert warn small">${t('Loading all records…')}</div>` : ''}
+  ${!DEMO && !R.allTxsAt ? LOADING() + '<div style="display:none">' : '<div>'}
   <div class="seg">${[['today', 'Today'], ['week', '7 days'], ['month', 'This month'], ['d30', '30 days'], ['all', 'All'], ['custom', 'Dates']].map(([k, l]) => `<button data-act="mRange" data-v="${k}" class="${rg === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   ${rg === 'custom' ? `<div class="row" style="gap:8px;margin:6px 0"><label class="f" style="flex:1;margin:0"><span>${t('From')}</span><input type="date" data-act="mFrom" value="${esc(R.mFrom || '')}"></label><label class="f" style="flex:1;margin:0"><span>${t('To')}</span><input type="date" data-act="mTo" value="${esc(R.mTo || '')}"></label></div>` : ''}
   <div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">${accSel}${kindSel}
@@ -2426,7 +2442,7 @@ function vMoney() {
   <h3>${t('Entries')} (${D.rows.length})</h3>
   ${D.rows.length ? `<div class="scroll"><table class="t xl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
    ${D.rows.map(r => `<tr data-act="${r.x.ord || r.x.move || r.x.close ? 'txInfo' : 'undoTx'}" data-id="${r.x.id}" style="cursor:pointer">${moneyRow(r, acc).map((v, i) => `<td${numCols.includes(i) ? ' class="n"' : ''}>${numCols.includes(i) && v !== '' ? `<b style="color:${acc ? (i === 7 ? '#2f9a43' : '#c53a3a') : 'inherit'}">${money(v)}</b>` : esc(v)}</td>`).join('')}</tr>`).join('')}
-  </tbody></table></div>` : `<div class="empty">${t('Nothing for these filters.')}</div>`}`;
+  </tbody></table></div>` : `<div class="empty">${t('Nothing for these filters.')}</div>`}</div>`;
 }
 async function moneyExport(kind) {
   const D = moneyData(); const acc = D.acc; const head = MONEY_HEAD(acc); const rows = D.rows.map(r => moneyRow(r, acc)).reverse();
@@ -2470,7 +2486,7 @@ function vDeposits() {
   const { xs, sum } = depData(); const rg = R.depRange || 'all'; const kind = R.depKind || 'all';
   return `<button class="btn ghost sm" data-act="go" data-p="customers">← ${t('Customers')}</button>
   <h2>${t('Deposit history')}</h2>
-  ${!DEMO && !R.allTxsAt ? `<div class="alert warn small">${t('Loading all records…')}</div>` : ''}
+  ${!DEMO && !R.allTxsAt ? LOADING() + '<div style="display:none">' : '<div>'}
   <div class="stats">
    ${stat(money(custTotals().dep), t('Refundable deposits held (owed back to customers)'), '', 'data-act="custList" data-k="dep" role="button" style="cursor:pointer"')}
    ${stat(money(sum.inn), `${t('Received in this period')}${sum.old ? `<br><span class="small muted">${t('of which old jars')}: ${money(sum.old)}</span>` : ''}`, 'accent2')}
@@ -2484,7 +2500,7 @@ function vDeposits() {
   ${xs.length ? `<div class="scroll"><table class="t xl"><thead><tr>${DEP_HEAD().map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>
    ${xs.map(x => { const r = depRow(x); return `<tr data-act="openCust" data-id="${x.cust}" style="cursor:pointer">${r.map((v, i) => `<td${i === 7 ? ' class="n"' : ''}>${i === 3 ? `<a href="#" data-act="openCust" data-id="${x.cust}">${esc(v)}</a>` : i === 7 ? `<b style="color:${x.type === 'deposit' ? '#2f9a43' : '#c53a3a'}">${esc(money(Math.abs(num(v))))}</b>` : esc(v)}</td>`).join('')}</tr>`; }).join('')}
    </tbody></table></div>` : `<div class="empty">${t('No deposit records in this period.')}</div>`}
-  ${moreBtn('txs')}`;
+  ${moreBtn('txs')}</div>`;
 }
 async function depExport(kind) {
   const { xs, sum, label } = depData(); const rows = xs.map(depRow).reverse(); const head = DEP_HEAD();
@@ -2507,8 +2523,9 @@ function vWarehouse() {
   const { w, os, ms, sum } = whData(); const now = stockDoc().wh?.[w.id] || {}; const rg = R.whRange || 'month';
   const tab = R.whTab || 'del'; const view = R.whView || 'table';
   return `<button class="btn ghost sm" data-act="go" data-p="stock">← ${t('Stock')}</button>
-  <h2>${esc(w.name)}</h2>${!DEMO && (!R.allOrdAt || !R.allMovAt) ? `<div class="alert warn small">${t('Loading all records…')}</div>` : ''}
+  <h2>${esc(w.name)}</h2>
   <div class="stats">${stat(num(now.filled), t('Filled now'))}${stat(num(now.empty), t('Empty now'))}</div>
+  ${!DEMO && (!R.allOrdAt || !R.allMovAt) ? LOADING() : `
   <div class="seg">${[['today', 'Today'], ['week', '7 days'], ['month', '30 days'], ['all', 'All']].map(([k, l]) => `<button data-act="whRange" data-v="${k}" class="${rg === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   <div class="stats">
    ${stat(sum.jars, `${t('Jars delivered from here')} · ${sum.n} ${t('deliveries')}`)}
@@ -2525,7 +2542,7 @@ function vWarehouse() {
     : (ms.length ? tableHtml(WH_MOV_HEAD(), ms.map(whMovRow), [4]) : `<div class="empty">${t('No stock movements here in this period.')}</div>`) + moreBtn('moves'))
   : tab === 'del'
     ? `<div class="list">${os.length ? os.map(o => orderRow(o).replace('</div></div>\n    <div class="right">', ` · ${t('empties back')} ${num(o.returned)}</div></div>\n    <div class="right">`)).join('') : `<div class="empty">${t('No deliveries from this warehouse in this period.')}</div>`}</div>${moreBtn('orders')}`
-    : `<div class="list">${ms.length ? ms.map(m => `<button class="item" data-act="undoMove" data-id="${m.id}"><div class="grow"><div class="t">${esc(moveLabel(m))}</div><div class="s">${esc(partnerName(m.by))} · ${fmtDT(m.at)}</div></div></button>`).join('') : `<div class="empty">${t('No stock movements here in this period.')}</div>`}</div>${moreBtn('moves')}`}`;
+    : `<div class="list">${ms.length ? ms.map(m => `<button class="item" data-act="undoMove" data-id="${m.id}"><div class="grow"><div class="t">${esc(moveLabel(m))}</div><div class="s">${esc(partnerName(m.by))} · ${fmtDT(m.at)}</div></div></button>`).join('') : `<div class="empty">${t('No stock movements here in this period.')}</div>`}</div>${moreBtn('moves')}`}`}`;
 }
 function moveLabel(m) {
   switch (m.type) {
@@ -2999,7 +3016,7 @@ function vAna() {
 
 /* ---- old PET jars and damaged jars ---- */
 function vJarx() {
-  ensureAllMoves();
+  ensureAllMoves(); const wait = !DEMO && !R.allMovAt;
   const st = stockDoc(); const ms = allOf('moves').filter(m => !m.void && ['oldBuy', 'oldSell', 'damage'].includes(m.type)).sort((a, b) => b.at - a.at);
   const olds = ms.filter(m => m.type !== 'damage'), dmg = ms.filter(m => m.type === 'damage');
   const CAUSE = { customer: 'Broken at customer', delivery: 'Broken during our delivery', warehouse: 'Broken in warehouse', other: 'Other' };
@@ -3014,11 +3031,11 @@ function vJarx() {
   <h3>♻️ ${t('Old PET jars')}</h3>
   <p class="small muted">${t('Old jars bought from customers and sold to the factory. They are not counted in company jars.')}</p>
   <div class="btns"><button class="btn" data-act="oldForm" data-t="buy">${t('Buy old jars')}</button><button class="btn" data-act="oldForm" data-t="sell">${t('Sell old jars')}</button></div>
-  <div class="list">${olds.length ? olds.slice(0, 60).map(row).join('') : '<div class="empty">—</div>'}</div>
+  ${wait ? LOADING() : ''}<div class="list"${wait ? ' style="display:none"' : ''}>${olds.length ? olds.slice(0, 60).map(row).join('') : '<div class="empty">—</div>'}</div>
   <h3>💥 ${t('Damaged company jars')}</h3>
   <p class="small muted">${Object.entries(byCause).map(([k, n]) => `${t(CAUSE[k] || 'Other')}: <b>${n}</b>`).join(' · ') || t('No damaged jars recorded.')}</p>
   <div class="btns"><button class="btn" data-act="dmgForm" style="grid-column:1/-1">${t('Record damaged jars')}</button></div>
-  <div class="list">${dmg.length ? dmg.slice(0, 80).map(row).join('') : '<div class="empty">—</div>'}</div>`;
+  ${wait ? LOADING() : ''}<div class="list"${wait ? ' style="display:none"' : ''}>${dmg.length ? dmg.slice(0, 80).map(row).join('') : '<div class="empty">—</div>'}</div>`;
 }
 function oldForm(kind) {
   const s = settings(); const fill = vendorsOf('filling');
@@ -4136,7 +4153,7 @@ async function boot() {
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- automatic update: when a new index.html is uploaded to GitHub, every open app switches to it by itself ----
-const BUILD = '2026-12-02a';
+const BUILD = '2026-12-02b';
 async function checkUpdate() {
   if (DEMO || !/^https?:$/.test(location.protocol) || !navigator.onLine) return;
   try {
