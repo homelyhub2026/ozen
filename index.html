@@ -503,7 +503,7 @@ const L = {
  log_drawing:['Withdrawal {amt} by {p}','{p} ले {amt} झिके'],
  log_handover:['Handed {amt} to {p}','{p} लाई {amt} बुझाइयो'],
  log_buy:['Bought {n} new jars ({amt})','{n} नयाँ जार किनियो ({amt})'],
- log_tofactory:['Sent {n} empty jars to factory from {w}','{w} बाट {n} खाली जार फ्याक्ट्री पठाइयो'],
+ log_tofactory:['Sent {n} empty jars to factory from {w}','{w} बाट {n} खाली जार फ्याक्ट्री पठाइयो'], log_tofactory_new:['Sent {n} new jars to factory from {w}','{w} बाट {n} नयाँ जार फ्याक्ट्री पठाइयो'],
  log_fromfactory:['Received {n} filled jars at {w}','{w} मा {n} भरिएको जार आयो'],
  log_transfer:['Moved {n} {kind} jars {w} → {w2}','{n} {kind} जार {w} → {w2} सारियो'],
  log_adjust:['Stock adjusted at {w}: {kind} {n} ({note})','{w} मा स्टक मिलान: {kind} {n} ({note})'],
@@ -527,6 +527,12 @@ Object.assign(NE, {"Where did the jars come from?": "जार कहाँब�
 Object.assign(NE, {"Our customer?": "हाम्रो ग्राहक हो?", "New buyer": "नयाँ किन्ने", "Phone": "फोन", "Place (area / tole)": "ठाउँ (क्षेत्र / टोल)", "Place": "ठाउँ", "e.g. Kirtipur-3, Naya Bazar": "जस्तै कीर्तिपुर-३, नयाँ बजार", "Map link": "नक्सा लिङ्क", "Also add as a customer (for refills later). Their jars are their own: no deposit, not counted as our jars with them.": "ग्राहकमा पनि थप्ने (पछि रिफिलको लागि)। जार उहाँकै हो: धरौटी लाग्दैन, हाम्रो जार उहाँसँग भनेर गनिँदैन।", "Enter a correct phone number (98XXXXXXXX).": "सही फोन नम्बर राख्नुस् (98XXXXXXXX)।", "Enter the place (area / tole).": "ठाउँ (क्षेत्र / टोल) लेख्नुस्।", "Owns {n} jars bought from us ({b} {no}).": "हामीबाट {n} जार किनेको, जार आफ्नै ({b} {no})।", "Same Invoice book as deliveries — the next number is filled for you.": "डेलिभरीकै बिल बुक — अर्को नम्बर आफैं भरिन्छ।", "No bill number. Save without it?": "बिल नम्बर छैन। त्यसै सेभ गर्ने?", "Undo jar sale": "जार बिक्री उल्टाउनुस्"});
 Object.assign(NE, {"The app could not load (very slow or no internet). Check data / Wi-Fi and try again.":"एप खुलेन (इन्टरनेट धेरै ढिलो वा छैन)। डाटा / Wi-Fi हेरेर फेरि प्रयास गर्नुस्।","Try again":"फेरि प्रयास गर्नुस्"});
 Object.assign(NE, {"This entry ({c}) is already saved on this phone and waiting for internet. Enter it again?":"यो इन्ट्री ({c}) पहिल्यै यो फोनमा सेभ छ, इन्टरनेट आउन बाँकी। फेरि इन्ट्री गर्ने?"});
+Object.assign(NE, {"Jars we pay for": "पैसा तिर्ने जार", "Free jars (replacement for damaged, etc.)": "फ्री जार (फुटेको सट्टा आदि)", "e.g. 4 damaged jars replaced": "जस्तै ४ फुटेको जार रिप्लेस", "All jars go into this warehouse as empty jars (company jars). Bill = jars we pay for × price. Empty jars are then sent for filling or sold from this stock.": "सबै जार यो गोदामको खाली जारमा जान्छ (कम्पनीको जार)। बिल = पैसा तिर्ने जार × मूल्य। यही खाली जारबाट भर्न पठाइन्छ वा बेचिन्छ।", "free (replacement)": "फ्री (रिप्लेस)", "In all warehouses": "सबै गोदाममा", "Jars come out of company jar stock. Buy them first with Stock → Buy new jars (so the supplier statement shows every jar), then sell from here.": "जार कम्पनीको जार स्टकबाट घट्छ। पहिले Stock → Buy new jars बाट किन्नुस् (ताकि कम्पनीको स्टेटमेन्टमा सबै जार देखियोस्), अनि यहाँबाट बेच्नुस्।", "STATEMENT OF ACCOUNT": "हिसाब विवरण (STATEMENT OF ACCOUNT)", "Period": "अवधि", "Prepared by": "तयार गर्ने", "Checked / received by": "जाँच / प्राप्त गर्ने", "Closing balance": "अन्तिम बाँकी", "Particulars": "विवरण", "Jar bills": "जारको बिल", "Filling bills": "भराइको बिल", "Paid / adjusted": "तिरेको / मिलान", "payable": "तिर्न बाँकी", "advance": "अग्रिम", "Payable = amount we owe the vendor. Advance = amount we have paid ahead.": "तिर्न बाँकी = हामीले कम्पनीलाई तिर्नुपर्ने। अग्रिम = हामीले पहिल्यै तिरेको।"});
+Object.assign(NE, {"New": "नयाँ", "new": "नयाँ", "New jars": "नयाँ जार", "New jars now": "अहिले नयाँ जार", "Never used, from the jar company": "प्रयोग नभएको, जार कम्पनीबाट", "New = jars bought from the jar company, never used yet. Filled / Empty = jars in use.": "नयाँ = जार कम्पनीबाट किनेको, अहिलेसम्म प्रयोग नभएको। भरिएको / खाली = चलनमा भएको जार।", "Which jars": "कुन जार", "Used empty jars (returned by customers)": "चलनको खाली जार (ग्राहकले फर्काएको)", "New jars (never used)": "नयाँ जार (प्रयोग नभएको)", "Only {n} new jars in {w}.": "{w} मा नयाँ जार {n} वटा मात्र छ।", "Free jars": "फ्री जार", "Why free?": "किन फ्री?", "Replacement for our damaged jars": "हाम्रो फुटेको जारको सट्टा", "Other (bonus, gift…)": "अरू (बोनस, उपहार…)", "All jars go into this warehouse as NEW jars. Bill = jars we pay for × price. New jars are then sent for filling or sold from this stock.": "सबै जार यो गोदामको नयाँ जारमा जान्छ। बिल = पैसा तिर्ने जार × मूल्य। यही नयाँ जारबाट भर्न पठाइन्छ वा बेचिन्छ।", "New jar (from new stock)": "नयाँ जार (नयाँ स्टकबाट)", "Used empty jar": "चलनको खाली जार", "Jars come out of the warehouse stock. New jars bought from N.C. Polymers first go into New jars (Stock → Buy new jars), then are sold from here.": "जार गोदामको स्टकबाट घट्छ। N.C. Polymers बाट किनेको जार पहिले नयाँ जारमा बस्छ (Stock → Buy new jars), अनि यहाँबाट बेचिन्छ।", "Damaged (all time)": "फुटेको (जम्मा)", "Replaced free by the jar company": "जार कम्पनीले फ्री रिप्लेस गरेको", "Not replaced yet": "रिप्लेस हुन बाँकी", "replaced": "रिप्लेस", "free (replacement of damaged jars)": "फ्री (फुटेको जारको सट्टा)", "free": "फ्री"});
+Object.assign(NE, {"Profit is worked out by itself: our jar cost = {c} per jar (last purchase rate from the jar company).": "नाफा आफैं निकालिन्छ: हाम्रो जारको लागत = प्रति जार {c} (जार कम्पनीबाट पछिल्लो खरिदको दर)।"});
+Object.assign(NE, {"Supplier bill no.": "कम्पनीको बिल नं.", "e.g. 1045": "जस्तै १०४५", "New jars sent": "नयाँ जार पठाइयो", "Tick only if they will order water from us: adds them as a customer whose jars are their own (no deposit, not counted as our jars).": "हामीबाट पानी मगाउने भए मात्र टिक गर्नुस्: ग्राहकमा थपिन्छ, जार उहाँकै (धरौटी लाग्दैन, हाम्रो जारमा गनिँदैन)।"});
+Object.assign(NE, {"{c} now has {b} {n}. Write that number on its paper bill.": "{c} लाई अब {b} {n} भयो। त्यो नम्बर कागजको बिलमा लेख्नुस्।", "{b} {n} is already on another delivery": "{b} {n} अर्को डेलिभरीमा छ", "{b} {n} is now on {c} ({d}, {q} jars). What should {c} get?": "{b} {n} अहिले {c} ({d}, {q} जार) मा छ। {c} लाई के दिने?", "Give {c} a new number: {n}": "{c} लाई नयाँ नम्बर दिने: {n}", "Use when its paper bill is not written yet: write this number on its paper bill.": "यसको कागजको बिल लेखिएको छैन भने: यही नम्बर कागजमा लेख्नुस्।", "Swap: give {c} number {n}": "साटासाट: {c} लाई {n} दिने", "Use when the two numbers were simply the wrong way round.": "दुई नम्बर उल्टो परेको मात्र हो भने।", "Remove the number from it (fill later)": "यसको नम्बर हटाउने (पछि भर्ने)", "It stays without a bill number until you check the paper book.": "कागजको बुक हेरेर नभरेसम्म बिल नम्बर बिना रहन्छ।"});
+Object.assign(NE, {"Replacement jars (no new bill)": "रिप्लेस भएर आएको जार (नयाँ बिल नलाग्ने)", "Why no bill?": "किन बिल नलाग्ने?", "Replaced our damaged jars (paid for earlier)": "हाम्रो फुटेको जार रिप्लेस (पहिल्यै पैसा तिरेको)", "replaced (damaged jars, paid for earlier)": "रिप्लेस (फुटेको जार, पहिल्यै पैसा तिरेको)", "Replaced by the jar company": "जार कम्पनीले रिप्लेस गरेको"});
 Object.assign(NE, {"Cost":"लागत रकम","Jar sales (jar only)": "जार बिक्री (जार मात्र)", "Sell jars": "जार बेच्नुस्", "Jars sold": "बेचेको जार", "Sales": "बिक्री", "Our cost": "हाम्रो लागत", "Profit": "नाफा", "profit": "नाफा", "cost": "लागत", "Buyer": "किन्ने", "Buyer name": "किन्नेको नाम", "Or our customer": "वा हाम्रो ग्राहक", "Jar": "जार", "Empty jar": "खाली जार", "Jar with water": "पानी सहित जार", "With water": "पानी सहित", "with water": "पानी सहित", "empty": "खाली", "Sale price per jar": "प्रति जार बेच्ने मूल्य", "Our cost per jar": "प्रति जार हाम्रो लागत", "Sale price / jar": "बेच्ने मूल्य / जार", "Our cost / jar": "लागत / जार", "Money received in": "पैसा कहाँ आयो", "Money to": "पैसा", "From warehouse": "गोदाम", "Date (BS)": "मिति (बि.सं.)", "Date (AD)": "मिति (ई.सं.)", "Jar sale": "जार बिक्री", "No jar sales yet.": "अहिलेसम्म जार बिक्री छैन।", "Enter the sale price per jar.": "प्रति जार बेच्ने मूल्य राख्नुस्।", "Enter who bought the jars.": "कसले किन्यो लेख्नुस्।", "Choose the warehouse.": "गोदाम छान्नुस्।", "Only {n} {k} jars at {w}.": "{w} मा {k} जार {n} वटा मात्र छ।", "sold": "बेचियो", "Company jars sold to keep (empty, or with water). The jar leaves our stock for good. Enter the price and our cost each time — they can change.": "कम्पनीको जार ग्राहकलाई सधैंका लागि बेचेको (खाली वा पानी सहित)। जार हाम्रो स्टकबाट घट्छ। हरेक पटक बेच्ने मूल्य र हाम्रो लागत राख्नुस् — यी बदलिन सक्छन्।", "Our cost is filled from the last jar purchase — change it if needed. Profit = (sale price − our cost) × jars. The jars are taken out of company jars.": "लागत पछिल्लो जार खरिदबाट आफैं भरिन्छ — फरक भए बदल्नुस्। नाफा = (बेच्ने मूल्य − लागत) × जार। जार कम्पनीको जारबाट घटाइन्छ।"});
 Object.assign(NE, {"Loan given": "सापटी दिएको", "Loan paid back": "सापटी फिर्ता आयो", "Loans given (to get back)": "दिएको सापटी (पाउनुपर्ने)", "Give a loan": "सापटी दिनुस्", "Given to (company / person)": "कसलाई दिएको (कम्पनी / व्यक्ति)", "Given before the app — the money already left (do not reduce bank or cash now)": "एपअघि नै दिएको — पैसा पहिले नै गइसक्यो (अहिले बैंक वा नगद नघटाउने)", "A loan is not an expense. It is shown as money to get back until it is paid back.": "सापटी खर्च होइन। फिर्ता नआउन्जेल पाउनुपर्ने रकममा देखिन्छ।", "Who paid back": "कसले फिर्ता गर्‍यो", "Money received in": "पैसा कहाँ आयो", "No loans to get back.": "पाउनुपर्ने सापटी छैन।", "Write who the loan was given to.": "कसलाई सापटी दिएको लेख्नुस्।", "Choose who is paying back.": "कसले फिर्ता गर्दैछ छान्नुस्।", "Only {m} is left to get back from {p}.": "{p} बाट {m} मात्र पाउन बाँकी छ।", "before app": "एपअघि", "loanGive": "सापटी दिएको", "loanRepay": "सापटी फिर्ता"});
 Object.assign(L, {"log_loan_out": ["Loan {amt} given to {p}", "{p} लाई {amt} सापटी दिइयो"], "log_loan_in": ["Loan {amt} paid back by {p}", "{p} ले {amt} सापटी फिर्ता गर्‍यो"]});
@@ -1010,7 +1016,7 @@ const ACT = {
     const whOk = w => { if (!s.warehouses.some(x => x.id === w)) throw rej(t('Choose a warehouse.')); return w; };
     const have = p => num(get0(st, p));
     const ven = kind => { const v = vendorById(a.vendor || (kind === 'filling' ? 'factory' : 'jars')); if (!v || v.kind !== kind) throw rej(t('Choose the vendor.')); return v.id; };
-    let vendor = null;
+    let vendor = null, buyX = null;
     const pay = (cat, cost, sup) => {
       if (!cost) return; txId = a.opId + '-x'; const tfx = [];
       if (a.pay === 'credit') { F(tfx, 'meta', 'pay', sup, cost); o.set('txs', txId, { ...txRec('expense', cost, 'pay:' + sup, null, { cat, credit: true, supplier: sup }), at, fx: tfx, move: a.opId }); }
@@ -1019,29 +1025,32 @@ const ACT = {
     };
     let label;
     if (a.type === 'toFactory') {
-      const n = jarsN(a.qty, 1); whOk(a.wh); if (n > have(`wh.${a.wh}.empty`)) throw rej(tf('Only {n} empty jars in {w}.', { n: have(`wh.${a.wh}.empty`), w: whName(a.wh) }));
-      vendor = ven('filling'); F(fx, 'meta', 'stock', `wh.${a.wh}.empty`, -n); F(fx, 'meta', 'stock', 'factory', n); label = ['log_tofactory', { n, w: whName(a.wh) }];
+      const n = jarsN(a.qty, 1); whOk(a.wh); const k = a.kind === 'new' ? 'new' : 'empty';
+      if (n > have(`wh.${a.wh}.${k}`)) throw rej(tf(k === 'new' ? 'Only {n} new jars in {w}.' : 'Only {n} empty jars in {w}.', { n: have(`wh.${a.wh}.${k}`), w: whName(a.wh) }));
+      vendor = ven('filling'); F(fx, 'meta', 'stock', `wh.${a.wh}.${k}`, -n); F(fx, 'meta', 'stock', 'factory', n); label = [k === 'new' ? 'log_tofactory_new' : 'log_tofactory', { n, w: whName(a.wh) }];
     } else if (a.type === 'fromFactory') {
       const n = jarsN(a.qty, 1); whOk(a.wh); if (n > have('factory')) throw rej(tf('Only {n} jars are at the factory.', { n: have('factory') }));
       F(fx, 'meta', 'stock', 'factory', -n); F(fx, 'meta', 'stock', `wh.${a.wh}.filled`, n);
       vendor = ven('filling'); pay('Filling', Math.round(n * money2(a.price) * 100) / 100, vendor); label = ['log_fromfactory', { n, w: whName(a.wh) }];
     } else if (a.type === 'buy') {
-      const n = jarsN(a.qty, 1); whOk(a.wh);
-      F(fx, 'meta', 'stock', `wh.${a.wh}.empty`, n); F(fx, 'meta', 'stock', 'total', n);
-      vendor = ven('jars'); const cost = Math.round(n * money2(a.price) * 100) / 100; pay('Jar purchase', cost, vendor); label = ['log_buy', { n, amt: cost }];
+      // paid jars + free jars (replacement for damaged ones etc.): all go into the warehouse's empty jars; the bill is only for the paid ones
+      const paid = jarsN(a.qty, 0), free = jarsN(a.free, 0), n = paid + free; if (!n) throw rej(t('Enter a whole number of jars (1 or more).')); whOk(a.wh);
+      F(fx, 'meta', 'stock', `wh.${a.wh}.new`, n); F(fx, 'meta', 'stock', 'total', n);
+      vendor = ven('jars'); const cost = Math.round(paid * money2(a.price) * 100) / 100; pay('Jar purchase', cost, vendor); label = ['log_buy', { n, amt: cost }];
+      buyX = { qty: n, paidQty: paid, free, price: money2(a.price), ...(free ? { freeWhy: a.freeWhy === 'replace' ? 'replace' : 'other' } : {}), ...(String(a.supBill || '').trim() ? { supBill: String(a.supBill).trim().slice(0, 30) } : {}) };
     } else if (a.type === 'transfer') {
       const n = jarsN(a.qty, 1); whOk(a.from); whOk(a.to); if (a.from === a.to) throw rej(t('Same warehouse'));
-      const k = a.kind === 'empty' ? 'empty' : 'filled'; if (n > have(`wh.${a.from}.${k}`)) throw rej(tf('Only {n} jars there.', { n: have(`wh.${a.from}.${k}`) }));
-      F(fx, 'meta', 'stock', `wh.${a.from}.${k}`, -n); F(fx, 'meta', 'stock', `wh.${a.to}.${k}`, n); label = ['log_transfer', { n, kind: k === 'filled' ? 'Filled' : 'Empty', w: whName(a.from), w2: whName(a.to) }];
+      const k = a.kind === 'empty' ? 'empty' : a.kind === 'new' ? 'new' : 'filled'; if (n > have(`wh.${a.from}.${k}`)) throw rej(tf('Only {n} jars there.', { n: have(`wh.${a.from}.${k}`) }));
+      F(fx, 'meta', 'stock', `wh.${a.from}.${k}`, -n); F(fx, 'meta', 'stock', `wh.${a.to}.${k}`, n); label = ['log_transfer', { n, kind: k === 'filled' ? 'Filled' : k === 'new' ? 'New' : 'Empty', w: whName(a.from), w2: whName(a.to) }];
     } else if (a.type === 'adjust') {
       const d = Number(a.qty); if (!Number.isInteger(d) || !d) throw rej(t('Enter a whole number, + or −.'));
       if (!String(a.note || '').trim()) throw rej(t('Write the reason (damage, count correction…).'));
-      const p = a.kind === 'factory' ? 'factory' : `wh.${whOk(a.wh)}.${a.kind === 'empty' ? 'empty' : 'filled'}`;
+      const p = a.kind === 'factory' ? 'factory' : `wh.${whOk(a.wh)}.${a.kind === 'empty' ? 'empty' : a.kind === 'new' ? 'new' : 'filled'}`;
       if (have(p) + d < 0) throw rej(tf('Only {n} jars there.', { n: have(p) }));
       F(fx, 'meta', 'stock', p, d); F(fx, 'meta', 'stock', 'total', d);
-      label = ['log_adjust', { n: (d > 0 ? '+' : '') + d, kind: a.kind === 'factory' ? 'At factory' : a.kind === 'empty' ? 'Empty' : 'Filled', w: a.kind === 'factory' ? 'Factory' : whName(a.wh), note: a.note }];
+      label = ['log_adjust', { n: (d > 0 ? '+' : '') + d, kind: a.kind === 'factory' ? 'At factory' : a.kind === 'empty' ? 'Empty' : a.kind === 'new' ? 'New' : 'Filled', w: a.kind === 'factory' ? 'Factory' : whName(a.wh), note: a.note }];
     } else throw rej('?');
-    o.set('moves', a.opId, { type: a.type, qty: num(a.qty), wh: a.wh || null, from: a.from || null, to: a.to || null, kind: a.kind || null, note: a.note || '', ...(vendor ? { vendor } : {}), by: me().id, at, fx, txId });
+    o.set('moves', a.opId, { type: a.type, qty: num(a.qty), ...(buyX || {}), wh: a.wh || null, from: a.from || null, to: a.to || null, kind: a.kind || null, note: a.note || '', ...(vendor ? { vendor } : {}), by: me().id, at, fx, txId });
     o.fx(fx);
     return finish(o, a, label[0], label[1]);
   },
@@ -1098,8 +1107,8 @@ const ACT = {
     const fx = []; let wh = null, kind = null, vendor = null, costTx = null;
     if (!direct) {
       wh = settings().warehouses.find(w => w.id === a.wh); if (!wh) throw rej(t('Choose the warehouse.'));
-      kind = a.kind === 'filled' ? 'filled' : 'empty'; const have = num(st.wh?.[wh.id]?.[kind]);
-      if (n > have) throw rej(tf('Only {n} {k} jars at {w}.', { n: have, k: t(kind === 'filled' ? 'filled' : 'empty'), w: wh.name }));
+      kind = a.kind === 'filled' ? 'filled' : a.kind === 'empty' ? 'empty' : 'new'; const have = num(st.wh?.[wh.id]?.[kind]);
+      if (n > have) throw rej(tf('Only {n} {k} jars at {w}.', { n: have, k: t(kind === 'filled' ? 'filled' : kind === 'new' ? 'new' : 'empty'), w: wh.name }));
       F(fx, 'meta', 'stock', `wh.${wh.id}.${kind}`, -n); F(fx, 'meta', 'stock', 'total', -n);
     } else if (costAmt) {
       // bought from the jar supplier only for this sale: never in our stock, the cost is an expense now
@@ -1133,7 +1142,7 @@ const ACT = {
       F(fx, 'customers', c.id, 'held', -n);
     } else {
       if (!settings().warehouses.some(w => w.id === a.wh)) throw rej(t('Choose a warehouse.'));
-      const k = a.kind === 'filled' ? 'filled' : 'empty'; const have = num(get0(st, `wh.${a.wh}.${k}`));
+      const k = a.kind === 'filled' ? 'filled' : a.kind === 'new' ? 'new' : 'empty'; const have = num(get0(st, `wh.${a.wh}.${k}`));
       if (n > have) throw rej(tf('Only {n} jars there.', { n: have }));
       F(fx, 'meta', 'stock', `wh.${a.wh}.${k}`, -n);
     }
@@ -1141,7 +1150,7 @@ const ACT = {
     const charge = c ? money2(a.charge) : 0; const txIds = [];
     if (charge) { const tfx = []; F(tfx, 'customers', c.id, 'due', charge); const id = a.opId + '-ch'; txIds.push(id);
       o.set('txs', id, { ...txRec('charge', charge, null, null, { note: tf('{n} damaged jars', { n }) }), cust: c.id, at, fx: tfx, move: a.opId }); o.fx(tfx); }
-    o.set('moves', a.opId, { type: 'damage', qty: n, cause, from: a.from === 'cust' ? 'cust' : 'wh', wh: a.from === 'cust' ? null : a.wh, kind: a.from === 'cust' ? null : (a.kind === 'filled' ? 'filled' : 'empty'), cust: c ? c.id : null, charge, note, by: me().id, at, fx, txIds });
+    o.set('moves', a.opId, { type: 'damage', qty: n, cause, from: a.from === 'cust' ? 'cust' : 'wh', wh: a.from === 'cust' ? null : a.wh, kind: a.from === 'cust' ? null : (a.kind === 'filled' ? 'filled' : a.kind === 'new' ? 'new' : 'empty'), cust: c ? c.id : null, charge, note, by: me().id, at, fx, txIds });
     o.fx(fx);
     return finish(o, a, 'log_damage', { n, name: c ? c.name : whName(a.wh) });
   },
@@ -1353,6 +1362,9 @@ const ACT = {
     const o = await begin(T, a); const ord = await T.get('orders', a.id); if (!ord || ord.status !== 'delivered') throw rej(t('Record not found.'));
     const upd = { billNo: String(a.billNo || '').trim().slice(0, 20), billSeries: a.billSeries === 'chl' ? 'chl' : 'inv' };
     if ('depVoucher' in a) upd.depVoucher = String(a.depVoucher || '').trim().slice(0, 30);
+    // the same number was on another delivery: that one gets the number it is given here (next free, or this one's old number)
+    if (a.bump && a.bump.id && a.bump.id !== a.id) { const b = await T.get('orders', a.bump.id); if (!b || b.status !== 'delivered') throw rej(t('Record not found.'));
+      o.upd('orders', b.id, { billNo: String(a.bump.billNo || '').trim().slice(0, 20), billSeries: upd.billSeries }); }
     o.upd('orders', a.id, upd);
     return finish(o, a, 'log_billno', { no: upd.billNo });
   },
@@ -1454,7 +1466,7 @@ const ACT = {
     if (list.some(w => w.id !== a.id && w.name.toLowerCase() === name.toLowerCase())) throw rej(t('A warehouse with this name already exists.'));
     const active = a.active !== 'no';
     if (a.id) { const i = list.findIndex(w => w.id === a.id); if (i < 0) throw rej(t('Record not found.'));
-      const h = (stock.wh || {})[a.id] || {}; if (!active && (num(h.filled) || num(h.empty))) throw rej(t('Move the jars out of this warehouse first (Stock → Transfer).'));
+      const h = (stock.wh || {})[a.id] || {}; if (!active && (num(h.filled) || num(h.empty) || num(h.new))) throw rej(t('Move the jars out of this warehouse first (Stock → Transfer).'));
       if (!active && list.filter(w => w.active !== false).length <= 1) throw rej(t('At least one warehouse must stay in use.'));
       list[i] = { ...list[i], name, active }; }
     else list.push({ id: 'w' + String(a.opId).slice(-8), name, active: true });
@@ -1540,11 +1552,11 @@ function renderSync() { const el = document.querySelector('#syncpill'); if (!el)
 
 /* ---------------- derived numbers ---------------- */
 function stockTotals() {
-  const wh = stockDoc().wh || {}; let filled = 0, empty = 0;
-  for (const w of settings().warehouses) { filled += num(wh[w.id]?.filled); empty += num(wh[w.id]?.empty); }
+  const wh = stockDoc().wh || {}; let filled = 0, empty = 0, nw = 0;
+  for (const w of settings().warehouses) { filled += num(wh[w.id]?.filled); empty += num(wh[w.id]?.empty); nw += num(wh[w.id]?.new); }
   const factory = num(stockDoc().factory); const held = S.customers.reduce((a, c) => a + num(c.held), 0);
   const total = num(stockDoc().total);
-  return { filled, empty, factory, held, total, sum: filled + empty + factory + held };
+  return { filled, empty, nw, factory, held, total, sum: filled + empty + nw + factory + held };
 }
 function cashTotals() {
   const c = cashDoc(); const per = {}; let sum = 0;
@@ -1606,7 +1618,7 @@ async function reconcile() {
   const rows = []; const cmp = (label, key, actual) => { const exp = Math.round((sum[key] || 0) * 100) / 100; const act = Math.round(num(actual) * 100) / 100; rows.push({ label, key, exp, act, diff: Math.round((act - exp) * 100) / 100, ok: Math.abs(exp - act) < 0.01 }); };
   cmp(t('Company bank'), 'meta/cash/bank', cashDoc().bank);
   for (const p of settings().partners) cmp(p.name + ' — ' + t('cash in hand'), 'meta/cash/p.' + p.id, cashDoc().p?.[p.id]);
-  for (const w of settings().warehouses) { cmp(w.name + ' — ' + t('Filled'), `meta/stock/wh.${w.id}.filled`, stockDoc().wh?.[w.id]?.filled); cmp(w.name + ' — ' + t('Empty'), `meta/stock/wh.${w.id}.empty`, stockDoc().wh?.[w.id]?.empty); }
+  for (const w of settings().warehouses) { cmp(w.name + ' — ' + t('Filled'), `meta/stock/wh.${w.id}.filled`, stockDoc().wh?.[w.id]?.filled); cmp(w.name + ' — ' + t('Empty'), `meta/stock/wh.${w.id}.empty`, stockDoc().wh?.[w.id]?.empty); if (sum[`meta/stock/wh.${w.id}.new`] || stockDoc().wh?.[w.id]?.new) cmp(w.name + ' — ' + t('New jars'), `meta/stock/wh.${w.id}.new`, stockDoc().wh?.[w.id]?.new); }
   cmp(t('At factory'), 'meta/stock/factory', stockDoc().factory); cmp(t('Total jars'), 'meta/stock/total', stockDoc().total);
   if (sum['meta/stock/old'] || stockDoc().old) cmp(t('Old PET jars'), 'meta/stock/old', stockDoc().old);
   for (const k of SUPPLIERS()) if (sum['meta/pay/' + k] || payDoc()[k]) cmp(t('Owed to') + ' ' + supName(k), 'meta/pay/' + k, payDoc()[k]);
@@ -2203,7 +2215,7 @@ function billFromJarSale(m) {
   const c = { ...(custById(m.cust) || {}), name: m.buyer || custById(m.cust)?.name || '?', phone: m.phone || custById(m.cust)?.phone || '', area: m.area || custById(m.cust)?.area || '' };
   const amt = Math.round(num(m.qty) * num(m.rate) * 100) / 100;
   return { kind: m.billSeries === 'chl' ? 'chl' : 'inv', js: true, no: m.billNo || ('OZ-J-' + bsStr(m.at).replace(/-/g, '')), at: m.at, c, by: partnerName(m.by), mode: m.to === 'bank' ? 'bank' : 'cash',
-    rows: [{ p: m.kind === 'filled' ? 'OZEN 20 L jar with drinking water (jar sold)' : 'OZEN 20 L empty jar (jar sold)', q: num(m.qty), r: num(m.rate), a: amt }],
+    rows: [{ p: m.kind === 'filled' ? 'OZEN 20 L jar with drinking water (jar sold)' : m.kind === 'new' ? 'OZEN 20 L new jar (jar sold)' : 'OZEN 20 L empty jar (jar sold)', q: num(m.qty), r: num(m.rate), a: amt }],
     paid: amt, due: 0, outstanding: 0, paidHow: `${m.to === 'bank' ? 'Bank / QR' : 'Cash'} ${money(amt)}`, id: m.id };
 }
 function billFromComb(cid, no) {
@@ -2603,7 +2615,7 @@ function vWarehouse() {
   const tab = R.whTab || 'del'; const view = R.whView || 'table';
   return `<button class="btn ghost sm" data-act="go" data-p="stock">← ${t('Stock')}</button>
   <h2>${esc(w.name)}</h2>
-  <div class="stats">${stat(num(now.filled), t('Filled now'))}${stat(num(now.empty), t('Empty now'))}</div>
+  <div class="stats">${num(now.new) ? stat(num(now.new), '🆕 ' + t('New jars now')) : ''}${stat(num(now.filled), t('Filled now'))}${stat(num(now.empty), t('Empty now'))}</div>
   ${!DEMO && (!R.allOrdAt || !R.allMovAt) ? LOADING() : `
   <div class="seg">${[['today', 'Today'], ['week', '7 days'], ['month', '30 days'], ['all', 'All']].map(([k, l]) => `<button data-act="whRange" data-v="${k}" class="${rg === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   <div class="stats">
@@ -2626,9 +2638,9 @@ function vWarehouse() {
 function moveLabel(m) {
   switch (m.type) {
     case 'buy': return lg('log_buy', { n: m.qty, amt: (allOf('txs').find(x => x.id === m.txId) || {}).amount || 0 });
-    case 'toFactory': return lg('log_tofactory', { n: m.qty, w: whName(m.wh) });
+    case 'toFactory': return lg(m.kind === 'new' ? 'log_tofactory_new' : 'log_tofactory', { n: m.qty, w: whName(m.wh) });
     case 'fromFactory': return lg('log_fromfactory', { n: m.qty, w: whName(m.wh) });
-    case 'transfer': return lg('log_transfer', { n: m.qty, kind: m.kind === 'filled' ? 'Filled' : 'Empty', w: whName(m.from), w2: whName(m.to) });
+    case 'transfer': return lg('log_transfer', { n: m.qty, kind: m.kind === 'filled' ? 'Filled' : m.kind === 'new' ? 'New' : 'Empty', w: whName(m.from), w2: whName(m.to) });
     case 'opening': return t('Opening stock (existing business)');
     case 'borrow': return lg('log_borrow', { n: m.qty, name: (custById(m.cust) || {}).name || '' }) + ' → ' + whName(m.wh);
     case 'repay': return lg('log_repay', { n: m.qty, name: (custById(m.cust) || {}).name || '' }) + ' ← ' + whName(m.wh);
@@ -2637,18 +2649,20 @@ function moveLabel(m) {
     case 'oldSell': return lg('log_oldsell', { n: m.qty, amt: money(num(m.qty) * num(m.rate)), s: supName(m.vendor) });
     case 'damage': { const c = m.cust ? custById(m.cust) : null; return lg('log_damage', { n: m.qty, name: c ? c.name : whName(m.wh) }); }
   }
-  return lg('log_adjust', { n: (m.qty > 0 ? '+' : '') + m.qty, kind: m.kind === 'filled' ? 'Filled' : m.kind === 'empty' ? 'Empty' : 'At factory', w: m.kind === 'factory' ? 'Factory' : whName(m.wh), note: m.note });
+  return lg('log_adjust', { n: (m.qty > 0 ? '+' : '') + m.qty, kind: m.kind === 'filled' ? 'Filled' : m.kind === 'empty' ? 'Empty' : m.kind === 'new' ? 'New' : 'At factory', w: m.kind === 'factory' ? 'Factory' : whName(m.wh), note: m.note });
 }
 function vStock() {
   const st = stockTotals(); const wh = stockDoc().wh || {}; const pay = payDoc();
   const moves = allOf('moves').filter(m => !['custReturn', 'custFix', 'openCust', 'close', 'adopt'].includes(m.type)).sort((a, b) => b.at - a.at);
   return `<h2>${t('Stock')}</h2>
   <div class="scroll"><table class="t">
-   <thead><tr><th>${t('Warehouse')}</th><th>${t('Filled')}</th><th>${t('Empty')}</th></tr></thead>
-   <tbody>${settings().warehouses.filter(w => w.active !== false || num(wh[w.id]?.filled) || num(wh[w.id]?.empty)).map(w => `<tr data-act="whOpen" data-id="${w.id}" style="cursor:pointer"><td><a href="#" data-act="whOpen" data-id="${w.id}">${esc(w.name)}</a> ›</td><td><b>${num(wh[w.id]?.filled)}</b></td><td>${num(wh[w.id]?.empty)}</td></tr>`).join('')}
-   <tr><td>${t('At factory')}</td><td colspan="2"><b>${st.factory}</b></td></tr>
-   <tr data-act="custList" data-k="held" style="cursor:pointer"><td><a href="#" data-act="custList" data-k="held">${t('Customers hold')}</a> ›</td><td colspan="2"><b>${st.held}</b></td></tr>
-   <tr><td><b>${t('Total')}</b></td><td colspan="2"><b>${st.sum}</b></td></tr></tbody></table></div>
+   <thead><tr><th>${t('Warehouse')}</th><th title="${t('Never used, from the jar company')}">🆕 ${t('New')}</th><th>${t('Filled')}</th><th>${t('Empty')}</th></tr></thead>
+   <tbody>${settings().warehouses.filter(w => w.active !== false || num(wh[w.id]?.filled) || num(wh[w.id]?.empty) || num(wh[w.id]?.new)).map(w => `<tr data-act="whOpen" data-id="${w.id}" style="cursor:pointer"><td><a href="#" data-act="whOpen" data-id="${w.id}">${esc(w.name)}</a> ›</td><td><b>${num(wh[w.id]?.new)}</b></td><td><b>${num(wh[w.id]?.filled)}</b></td><td><b>${num(wh[w.id]?.empty)}</b></td></tr>`).join('')}
+   <tr style="background:var(--soft,#f1f6fa)"><td><b>${t('In all warehouses')}</b></td><td><b>${st.nw}</b></td><td><b>${st.filled}</b></td><td><b>${st.empty}</b></td></tr>
+   <tr><td>${t('At factory')}</td><td colspan="3"><b>${st.factory}</b></td></tr>
+   <tr data-act="custList" data-k="held" style="cursor:pointer"><td><a href="#" data-act="custList" data-k="held">${t('Customers hold')}</a> ›</td><td colspan="3"><b>${st.held}</b></td></tr>
+   <tr><td><b>${t('Total')}</b></td><td colspan="3"><b>${st.sum}</b></td></tr></tbody></table></div>
+  <p class="small muted" style="margin:4px 2px 0">🆕 ${t('New = jars bought from the jar company, never used yet. Filled / Empty = jars in use.')}</p>
   <div class="alert ${st.total === st.sum ? 'ok' : 'bad'} small">${t('Count check')}: ${st.total === st.sum ? t('Matches') : t('Does not match') + ` (${st.sum} / ${st.total})`}</div>
   ${SUPPLIERS().some(k => num(pay[k])) ? `<div class="alert warn small">${SUPPLIERS().filter(k => num(pay[k])).map(k => (num(pay[k]) < 0 ? `${t('Advance paid to')} ${supName(k)}: <b style="color:#1b8a3c">+ ${money(-num(pay[k]))}</b>` : `${t('Owed to')} ${supName(k)}: <b>${money(pay[k])}</b>`)).join(' · ')}</div>` : ''}
   <div class="btns">
@@ -3115,6 +3129,9 @@ function vJarx() {
   <div class="btns"><button class="btn" data-act="oldForm" data-t="buy">${t('Buy old jars')}</button><button class="btn" data-act="oldForm" data-t="sell">${t('Sell old jars')}</button></div>
   ${wait ? LOADING() : ''}<div class="list"${wait ? ' style="display:none"' : ''}>${olds.length ? olds.slice(0, 60).map(row).join('') : '<div class="empty">—</div>'}</div>
   <h3>💥 ${t('Damaged company jars')}</h3>
+  ${(() => { const dn = dmg.reduce((a, m) => a + num(m.qty), 0); const rp = allOf('moves').filter(m => !m.void && m.type === 'buy' && m.freeWhy === 'replace'); const rn = rp.reduce((a, m) => a + num(m.free), 0);
+    return dn || rn ? `<div class="stats">${stat(rn, t('Replaced by the jar company'), 'accent2')}${stat(Math.max(0, dn - rn), t('Not replaced yet'), dn - rn > 0 ? 'accent' : '')}</div>
+    ${rp.length ? `<p class="small muted">${rp.map(m => `${fmtDate(m.at)}: ${num(m.free)} ${t('replaced')} (${esc(supName(m.vendor || 'jars'))})`).join(' · ')}</p>` : ''}` : ''; })()}
   <p class="small muted">${Object.entries(byCause).map(([k, n]) => `${t(CAUSE[k] || 'Other')}: <b>${n}</b>`).join(' · ') || t('No damaged jars recorded.')}</p>
   <div class="btns"><button class="btn" data-act="dmgForm" style="grid-column:1/-1">${t('Record damaged jars')}</button></div>
   ${wait ? LOADING() : ''}<div class="list"${wait ? ' style="display:none"' : ''}>${dmg.length ? dmg.slice(0, 80).map(row).join('') : '<div class="empty">—</div>'}</div>`;
@@ -3140,7 +3157,7 @@ const jsList = () => allOf('moves').filter(m => !m.void && m.type === 'jarSale')
 const jsSold = () => jsList().reduce((a, m) => a + num(m.qty), 0);
 function jsLastBuyCost() {
   const b = allOf('moves').filter(m => !m.void && m.type === 'buy' && num(m.qty)).sort((x, y) => y.at - x.at)[0];
-  const tx = b && allOf('txs').find(x => x.id === b.txId); const r = tx && num(tx.amount) / num(b.qty);
+  const tx = b && allOf('txs').find(x => x.id === b.txId); const r = b && num(b.price) ? num(b.price) : tx && num(tx.amount) / num(b.paidQty || b.qty);
   return r ? Math.round(r * 100) / 100 : 575;
 }
 function jsData() {
@@ -3149,7 +3166,7 @@ function jsData() {
   sum.profit = Math.round((sum.amt - sum.cost) * 100) / 100; return { xs, sum, rg };
 }
 const JS_HEAD = () => [t('Date (BS)'), t('Date (AD)'), t('Bill no.'), t('Buyer'), t('Phone'), t('Place'), t('Jars'), t('Type'), t('Jars came from'), t('Sale price / jar'), t('Our cost / jar'), t('Amount'), t('Cost'), t('Profit'), t('Money to'), t('By'), t('Note')];
-const jsRow = m => { const amt = num(m.qty) * num(m.rate), cost = num(m.qty) * num(m.cost); return [bsStr(m.at), isoDay(m.at), m.billNo ? (m.billSeries === 'chl' ? 'Chalan ' : 'Invoice ') + m.billNo : '', m.buyer || custById(m.cust)?.name || '', m.phone || '', m.area || '', num(m.qty), t(m.kind === 'filled' ? 'With water' : 'Empty'), m.src === 'direct' ? t('Bought for this sale') + ' — ' + supName(m.vendor || 'jars') : whName(m.wh), money(m.rate), money(m.cost), money(amt), money(cost), money(amt - cost), accName(m.to), partnerName(m.by), m.note || '']; };
+const jsRow = m => { const amt = num(m.qty) * num(m.rate), cost = num(m.qty) * num(m.cost); return [bsStr(m.at), isoDay(m.at), m.billNo ? (m.billSeries === 'chl' ? 'Chalan ' : 'Invoice ') + m.billNo : '', m.buyer || custById(m.cust)?.name || '', m.phone || '', m.area || '', num(m.qty), t(m.kind === 'filled' ? 'With water' : m.kind === 'new' ? 'New' : 'Empty'), m.src === 'direct' ? t('Bought for this sale') + ' — ' + supName(m.vendor || 'jars') : whName(m.wh), money(m.rate), money(m.cost), money(amt), money(cost), money(amt - cost), accName(m.to), partnerName(m.by), m.note || '']; };
 function vJsales() {
   ensureAllMoves(); ensureAllTxs(); const wait = !DEMO && (!R.allMovAt || !R.allTxsAt);
   const { xs, sum, rg } = jsData();
@@ -3159,37 +3176,33 @@ function vJsales() {
   <div class="seg">${[['month', 'This month'], ['d30', '30 days'], ['all', 'All']].map(([k, l]) => `<button data-act="jsRange" data-v="${k}" class="${rg === k ? 'on' : ''}">${t(l)}</button>`).join('')}</div>
   ${wait ? LOADING() : `<div class="stats">${stat(sum.n, t('Jars sold'))}${stat(money(sum.amt), t('Sales'))}${stat(money(sum.cost), t('Our cost'))}${stat(money(sum.profit), t('Profit'), sum.profit >= 0 ? 'accent2' : '')}</div>
   <div class="row" style="gap:8px;justify-content:flex-end;margin:6px 0"><button class="btn ghost sm" data-act="jsPdf">PDF</button><button class="btn ghost sm" data-act="jsXls">Excel</button></div>
-  <div class="list">${xs.length ? xs.map(m => `<div class="item"><div class="grow" data-act="jsBill" data-id="${esc(m.id)}" style="cursor:pointer"><div class="t">${m.billNo ? `<b class="bno ${m.billSeries === 'chl' ? 'chl' : ''}">${m.billSeries === 'chl' ? 'C' : 'I'}-${esc(m.billNo)}</b> ` : ''}${esc(m.buyer || custById(m.cust)?.name || '')} — ${num(m.qty)} ${t('jars')} ${m.kind === 'filled' ? `(${t('with water')})` : `(${t('empty')})`} × ${money(m.rate)}</div>
+  <div class="list">${xs.length ? xs.map(m => `<div class="item"><div class="grow" data-act="jsBill" data-id="${esc(m.id)}" style="cursor:pointer"><div class="t">${m.billNo ? `<b class="bno ${m.billSeries === 'chl' ? 'chl' : ''}">${m.billSeries === 'chl' ? 'C' : 'I'}-${esc(m.billNo)}</b> ` : ''}${esc(m.buyer || custById(m.cust)?.name || '')} — ${num(m.qty)} ${t('jars')} ${m.kind === 'filled' ? `(${t('with water')})` : m.kind === 'new' ? `(${t('new')})` : `(${t('empty')})`} × ${money(m.rate)}</div>
     <div class="s">${m.phone ? '📞 ' + esc(m.phone) + ' · ' : ''}${m.area ? '📍 ' + esc(m.area) + ' · ' : ''}${fmtDT(m.at)} · ${m.src === 'direct' ? t('Bought for this sale') + ' (' + esc(supName(m.vendor || 'jars')) + ')' : t('From stock') + ': ' + esc(whName(m.wh))} · ${t('cost')} ${money(m.cost)} · <b style="color:${num(m.rate) >= num(m.cost) ? 'var(--ok,#1b8a3c)' : 'var(--bad,#c53a3a)'}">${t('profit')} ${money(num(m.qty) * (num(m.rate) - num(m.cost)))}</b> · ${esc(accName(m.to))} · ${t('by')} ${esc(partnerName(m.by))}${m.note ? ' · ' + esc(m.note) : ''}</div></div>
     <button type="button" class="btn ghost sm" data-act="jsUndo" data-id="${esc(m.id)}" style="color:var(--bad)">${t('Undo')}</button></div>`).join('') : `<div class="empty">${t('No jar sales yet.')}</div>`}</div>`}`;
 }
 function jsForm() {
   ensureAllOrders(); ensureAllMoves();
-  const last = jsList()[0]; const wh0 = last?.wh || settings().warehouses[0]?.id; const src0 = last?.src || 'direct'; const jv = vendorsOf('jars');
+  const last = jsList()[0]; const wh0 = last?.wh || settings().warehouses[0]?.id;
   openSheet(t('Sell jars'), `
     <label class="f"><span>${t('Our customer?')} (${t('optional')})</span><select name="cust" data-act="jsCust"><option value="">— ${t('New buyer')} —</option>${custOptions('', '', 'order')}</select></label>
     <label class="f"><span>${t('Buyer name')}</span><input name="buyer" placeholder="${t('e.g. Ram Thapa')}"></label>
     <div class="f2"><label class="f"><span>${t('Phone')}</span><input name="phone" type="tel" inputmode="tel" placeholder="98XXXXXXXX"></label>
     <label class="f"><span>${t('Place (area / tole)')}</span><input name="area" placeholder="${t('e.g. Kirtipur-3, Naya Bazar')}"></label></div>
     <label class="f"><span>${t('Map link')} (${t('optional')})</span><input name="mapLink" placeholder="https://maps.app.goo.gl/…"></label>
-    <label class="f" id="jsAdd" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="addCust" value="1" checked style="width:22px;height:22px;flex:none;margin-top:2px"><span style="margin:0">${t('Also add as a customer (for refills later). Their jars are their own: no deposit, not counted as our jars with them.')}</span></label>
+    <label class="f" id="jsAdd" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" name="addCust" value="1" style="width:22px;height:22px;flex:none;margin-top:2px"><span style="margin:0">${t('Tick only if they will order water from us: adds them as a customer whose jars are their own (no deposit, not counted as our jars).')}</span></label>
     <div class="f2"><label class="f"><span>${t('Quantity')}</span><input name="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
-    <label class="f"><span>${t('Jar')}</span><select name="kind"><option value="empty">${t('Empty jar')}</option><option value="filled">${t('Jar with water')}</option></select></label></div>
-    <label class="f"><span>${t('Where did the jars come from?')}</span><select name="src" data-act="jsSrc">
-      <option value="direct" ${src0 === 'direct' ? 'selected' : ''}>${t('Bought new for this sale (not in our stock)')}</option>
-      <option value="stock" ${src0 === 'stock' ? 'selected' : ''}>${t('From our jar stock (warehouse)')}</option></select></label>
-    <div id="jsStock" style="${src0 === 'stock' ? '' : 'display:none'}"><label class="f"><span>${t('Warehouse')}</span><select name="wh">${whOpts(wh0)}</select></label>
-      <p class="small muted">${t('The jars are taken out of company jars. Their purchase was already recorded, so no new expense.')}</p></div>
-    <div id="jsDirect" style="${src0 === 'direct' ? '' : 'display:none'}"><div class="f2"><label class="f"><span>${t('Jar supplier')}</span><select name="vendor">${(jv.length ? jv : vendors()).map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join('')}</select></label>
-      <label class="f"><span>${t('Paid for the jars from')}</span><select name="pay"><option value="credit">${t('On credit (pay supplier later)')}</option>${accOpts(me().id)}</select></label></div>
-      <p class="small muted">${t('Company jar count does not change. The jar cost is saved as an expense (Jars bought for sale).')}</p></div>
-    <div class="f2">${amtField('price', t('Sale price per jar'), last?.rate ?? 850)}${amtField('cost', t('Our cost per jar'), last?.cost ?? jsLastBuyCost())}</div>
+    <label class="f"><span>${t('Jar')}</span><select name="kind"><option value="new">${t('New jar (from new stock)')}</option><option value="empty">${t('Used empty jar')}</option><option value="filled">${t('Jar with water')}</option></select></label></div>
+    <input type="hidden" name="src" value="stock">
+    <label class="f"><span>${t('From warehouse')}</span><select name="wh">${settings().warehouses.filter(w => w.active !== false).map(w => { const x = stockDoc().wh?.[w.id] || {}; return `<option value="${esc(w.id)}" ${w.id === wh0 ? 'selected' : ''}>${esc(w.name)} — ${t('New')} ${num(x.new)} · ${t('Filled')} ${num(x.filled)} · ${t('Empty')} ${num(x.empty)}</option>`; }).join('')}</select></label>
+    <p class="small muted">${t('Jars come out of the warehouse stock. New jars bought from N.C. Polymers first go into New jars (Stock → Buy new jars), then are sold from here.')}</p>
+    ${amtField('price', t('Sale price per jar'), last?.rate ?? 850)}<input type="hidden" name="cost" value="${jsLastBuyCost()}">
+    <p class="small muted" style="margin-top:-4px">${tf('Profit is worked out by itself: our jar cost = {c} per jar (last purchase rate from the jar company).', { c: money(jsLastBuyCost()) })}</p>
     <label class="f"><span>${t('Sale money received in')}</span><select name="to">${accOpts(me().id)}</select></label>
     <div class="f2"><label class="f"><span>${t('Bill book')}</span><select name="billSeries" data-act="jsSeries"><option value="inv">${t('Invoice')}</option><option value="chl">${t('Chalan')}</option></select></label>
     <label class="f"><span>${t('Bill no.')}</span><input name="billNo" inputmode="numeric" value="${nextBillNo('inv')}"></label></div>
     <p class="small muted" style="margin-top:-4px">${t('Same Invoice book as deliveries — the next number is filled for you.')}</p>
     <label class="f"><span>${t('Note')}</span><input name="note"></label>${dateField()}
-    <p class="small muted">${t('Profit = (sale price − our cost) × jars. Both prices can be changed every time.')}</p>`, async f => {
+`, async f => {
       const dup = billNoUsed(f.billSeries, f.billNo, null);
       if (dup && !confirm(tf('{b} {n} is already used for {c}. Save anyway?', { b: seriesName(f.billSeries), n: f.billNo, c: (custById(dup.cust) || {}).name || dup.name || '' }))) return false;
       if (!String(f.billNo || '').trim() && !confirm(t('No bill number. Save without it?'))) return false;
@@ -3209,7 +3222,7 @@ function dmgForm() {
     <label class="f"><span>${t('What happened')}</span><select name="cause"><option value="customer">${t('Broken at customer')}</option><option value="delivery">${t('Broken during our delivery')}</option><option value="warehouse">${t('Broken in warehouse')}</option><option value="other">${t('Other')}</option></select></label>
     <label class="f"><span>${t('Where the jar was counted')}</span><select name="from" data-act="dmgFrom"><option value="wh">${t('In a warehouse (brought back broken, or broke in our stock / vehicle)')}</option><option value="cust">${t('Still with the customer (not returned)')}</option></select></label>
     <div class="f2" id="dmgWh"><label class="f"><span>${t('Warehouse')}</span><select name="wh">${whOpts(settings().warehouses[0]?.id)}</select></label>
-    <label class="f"><span>${t('Type')}</span><select name="kind"><option value="empty">${t('Empty')}</option><option value="filled">${t('Filled')}</option></select></label></div>
+    <label class="f"><span>${t('Type')}</span><select name="kind"><option value="empty">${t('Empty')}</option><option value="filled">${t('Filled')}</option><option value="new">${t('New')}</option></select></label></div>
     <label class="f"><span>${t('Customer')} (${t('if a customer broke it')})</span><select name="cust"><option value="">—</option>${custOptions('', '', 'order')}</select></label>
     <div class="f2"><label class="f"><span>${t('Quantity')}</span><input name="qty" type="number" inputmode="numeric" min="1" step="1" value="1"></label>${amtField('charge', t('Charge the customer (optional)'), '')}</div>
     <label class="f"><span>${t('Note')}</span><input name="note" placeholder="${t('e.g. cracked at the bottom')}"></label>${dateField()}
@@ -3287,9 +3300,9 @@ async function makeSupLedger(k) {
   for (const { m, tx, at: recAt } of recs) {
     const r = { at: recAt || (m || tx).at, by: (m || tx).by, note: (m && m.note) || (tx && tx.note) || '', sent: 0, back: 0, jars: 0, adj: 0, bill: 0, paid: 0, how: '', rate: 0 };
     if (m) { const j = fxSum(m, 'meta', 'stock', 'factory');
-      if (m.type === 'toFactory') { r.sent = num(m.qty); r.label = t('Empty jars sent'); }
+      if (m.type === 'toFactory') { r.sent = num(m.qty); r.label = m.kind === 'new' ? t('New jars sent') : t('Empty jars sent'); }
       else if (m.type === 'fromFactory') { r.back = num(m.qty); r.label = t('Filled jars received'); }
-      else if (m.type === 'buy') { r.jars = num(m.qty); r.label = t('New jars bought'); }
+      else if (m.type === 'buy') { r.jars = num(m.qty); r.label = t('New jars bought') + (m.supBill ? ` · ${t('Bill')} #${m.supBill}` : ''); }
       else { r.adj = j; r.label = m.opening ? t('Opening balance') : t('Count correction'); r.corr = m.id;
         const sx = sfix.get(m.id); if (sx) { r.sent = num(sx.sentQty); r.adj = 0; r.corr = null; r.note = ''; r.hide = !r.sent; r.label = r.sent ? t('Empty jars sent') : t('Count correction (counted in another line)'); r.fix = sx.id; r.fixInfo = tf('Was a count correction of {a}', { a: (j > 0 ? '+' : '') + j }); } }
       const qx = qfix.get(m.id); if (qx) { if (m.type === 'buy') r.jars = num(qx.fixQty); else r.back = num(qx.fixQty); r.qfix = qx; r.fix = qx.id; r.fixInfo = tf('Corrected: {a} → {b} jars', { a: num(qx.fixFrom || m.qty), b: num(qx.fixQty) }); owed -= num(qx.amount); }
@@ -3301,9 +3314,11 @@ async function makeSupLedger(k) {
       else if (tx.type === 'payUndo') { r.paid = -num(tx.amount); r.how = accName(tx.to); r.label = t('Payment cancelled (was not paid)'); r.fix = tx.id; }
       else if (tx.type === 'billFix') { r.bill = -num(tx.amount); r.label = t('Bill correction'); r.fix = tx.id; }
       else if (tx.type === 'expense') { r.bill = num(tx.amount) - (r.qfix ? num(r.qfix.amount) : 0) + (r.afix ? num(r.afix.amount) : 0); const pu = pfix.get(tx.id); if (pu) { owed += num(pu.amount); r.fix = r.fix || pu.id; r.fixInfo = [r.fixInfo, t('Payment cancelled (was not paid)') + (pu.note ? ': ' + pu.note : '')].filter(Boolean).join(' · '); }
-        if (!tx.credit && !pu) { r.paid = num(tx.amount); r.how = accName(tx.from); } else r.how = t('on credit'); if (!r.label) r.label = tx.cat || t('Bill'); }
+        if (!tx.credit && !pu) { r.paid = num(tx.amount); r.how = accName(tx.from); } else r.how = t('on credit'); if (!r.label) r.label = tx.cat || t('Bill'); 
+        const jm = tx.move && !m && ms.find(y => y.id === tx.move); if (jm && jm.type === 'jarSale') { r.jars = num(jm.qty); r.label = `${t('Jars bought for sale')} → ${jm.buyer || ''}${jm.billNo ? ' (' + (jm.billSeries === 'chl' ? 'C' : 'I') + '-' + jm.billNo + ')' : ''}`; } }
       else { if (d > 0) r.bill = d; else r.paid = -d; r.label = r.label || (tx.opening || tx.type === 'opening' ? t('Opening balance') : t(tx.type)); } }
     const q = r.back || r.jars; if (q && r.bill) r.rate = Math.round(r.bill / q * 100) / 100;
+    if (m && m.type === 'buy' && num(m.free)) { r.rate = num(m.price); r.label = `${t('New jars bought')}${m.supBill ? ` · ${t('Bill')} #${m.supBill}` : ''}: ${num(m.paidQty)} × ${money(m.price)} + ${num(m.free)} ${m.freeWhy === 'replace' ? t('replaced (damaged jars, paid for earlier)') : t('free')}`; }
     if (r.rateTxt) { r.rate = 0; r.note = [r.note, r.rateTxt].filter(Boolean).join(' · '); }
     r.owed = Math.round(owed * 100) / 100; r.atF = atF; rows.push(r);
   }
@@ -3808,19 +3823,25 @@ function stockForm(type) {
   const venSel = kind => { const vs = vendorsOf(kind); return `<label class="f"><span>${t('Vendor')}</span><select name="vendor" data-act="venRate">${vs.map(v => `<option value="${esc(v.id)}" data-rate="${num(v.rate)}">${esc(v.name)}</option>`).join('')}</select></label>`; };
   const vRate = (kind, def) => num((vendorsOf(kind)[0] || {}).rate) || def;
   let body = '';
-  if (type === 'toFactory') body = `${venSel('filling')}<label class="f"><span>${t('Warehouse')}</span><select name="wh">${s.warehouses.map(w => `<option value="${w.id}">${esc(w.name)} (${t('Empty')} ${num(wh[w.id]?.empty)})</option>`).join('')}</select></label>
+  if (type === 'toFactory') body = `${venSel('filling')}<label class="f"><span>${t('Warehouse')}</span><select name="wh">${s.warehouses.map(w => `<option value="${w.id}">${esc(w.name)} (${t('New')} ${num(wh[w.id]?.new)} · ${t('Empty')} ${num(wh[w.id]?.empty)})</option>`).join('')}</select></label>
+    <label class="f"><span>${t('Which jars')}</span><select name="kind"><option value="empty">${t('Used empty jars (returned by customers)')}</option><option value="new">${t('New jars (never used)')}</option></select></label>
     <label class="f"><span>${t('Quantity')}</span><input name="qty" type="number" inputmode="numeric" min="1" step="1" value=""></label>`;
   if (type === 'fromFactory') body = `${venSel('filling')}<label class="f"><span>${t('Into warehouse')}</span><select name="wh">${whOpts()}</select></label>
     <div class="f2"><label class="f"><span>${t('Quantity')} (${t('At factory')} ${num(stockDoc().factory)})</span><input name="qty" type="number" inputmode="numeric" min="1" step="1" value=""></label>
     ${amtField('price', t('Filling cost per jar'), vRate('filling', s.fillCost))}</div>${payBox}`;
   if (type === 'buy') body = `${venSel('jars')}<label class="f"><span>${t('Warehouse')}</span><select name="wh">${whOpts()}</select></label>
-    <div class="f2"><label class="f"><span>${t('Quantity')}</span><input name="qty" type="number" inputmode="numeric" min="1" step="1"></label>${amtField('price', t('Price per jar'), vRate('jars', s.jarCost))}</div>${payBox}`;
+    <div class="f2"><label class="f"><span>${t('Jars we pay for')}</span><input name="qty" type="number" inputmode="numeric" min="0" step="1"></label>${amtField('price', t('Price per jar'), vRate('jars', s.jarCost))}</div>
+    <div class="f2"><label class="f"><span>${t('Replacement jars (no new bill)')} — ${t('optional')}</span><input name="free" type="number" inputmode="numeric" min="0" step="1" placeholder="0"></label>
+    <label class="f"><span>${t('Why no bill?')}</span><select name="freeWhy"><option value="replace">${t('Replaced our damaged jars (paid for earlier)')}</option><option value="other">${t('Other (bonus, gift…)')}</option></select></label></div>
+    <div class="f2"><label class="f"><span>${t('Supplier bill no.')} (${t('optional')})</span><input name="supBill" placeholder="${t('e.g. 1045')}"></label>
+    <label class="f"><span>${t('Note')}</span><input name="note" placeholder="${t('e.g. 4 damaged jars replaced')}"></label></div>${payBox}
+    <p class="small muted">${t('All jars go into this warehouse as NEW jars. Bill = jars we pay for × price. New jars are then sent for filling or sold from this stock.')}</p>`;
   if (type === 'transfer') body = `<div class="f2"><label class="f"><span>${t('From')}</span><select name="from">${whOpts()}</select></label>
     <label class="f"><span>${t('To')}</span><select name="to">${whOpts(s.warehouses[1]?.id)}</select></label></div>
-    <div class="f2"><label class="f"><span>${t('Type')}</span><select name="kind"><option value="filled">${t('Filled')}</option><option value="empty">${t('Empty')}</option></select></label>
+    <div class="f2"><label class="f"><span>${t('Type')}</span><select name="kind"><option value="filled">${t('Filled')}</option><option value="empty">${t('Empty')}</option><option value="new">${t('New')}</option></select></label>
     <label class="f"><span>${t('Quantity')}</span><input name="qty" type="number" inputmode="numeric" min="1" step="1"></label></div>`;
   if (type === 'adjust') body = `<div class="f2"><label class="f"><span>${t('Warehouse')}</span><select name="wh">${whOpts()}</select></label>
-    <label class="f"><span>${t('Type')}</span><select name="kind"><option value="filled">${t('Filled')}</option><option value="empty">${t('Empty')}</option><option value="factory">${t('At factory')}</option></select></label></div>
+    <label class="f"><span>${t('Type')}</span><select name="kind"><option value="filled">${t('Filled')}</option><option value="empty">${t('Empty')}</option><option value="new">${t('New')}</option><option value="factory">${t('At factory')}</option></select></label></div>
     <label class="f"><span>${t('Change (+ or −)')}</span><input name="qty" type="number" inputmode="numeric" step="1" placeholder="-2"></label>
     <label class="f"><span>${t('Reason')} *</span><input name="note" placeholder="${t('Broken jar, recount…')}"></label>
     <p class="small muted">${t('For the opening stock use More → Bring existing business into the app.')}</p>`;
@@ -3876,11 +3897,20 @@ document.addEventListener('click', async e => {
         <p class="small muted">${t('To pay the vendor use “Pay supplier / factory”. If the bill was too low, enter the missing jars or cost as a normal entry instead.')}</p>`,
         async f => { const r = await post('supplierFix', f); if (r) setTimeout(() => { R.supl = null; render(); }, 300); return r; }); break; }
     case 'whForm': whForm(el.dataset.id); break;
-    case 'supPdf': { const L = R.supl; if (!L || L.loading) break; const fac = supKind(L.k) === 'filling'; const F = supFilter(L.rows);
-      printHtml(`<h1>${t('Vendor statement')} — ${esc(supName(L.k))}</h1><div class="meta">${esc(supRole(L.k))} · ${fmtDate(F.rows[0]?.at || Date.now())} – ${fmtDate(F.rows[F.rows.length - 1]?.at || Date.now())} · ${t('Balance')}: <b>${owedTxt(L.owed)}</b> <small>(${t('− we owe · + advance paid')})</small>${fac ? ' · ' + t('Jars at factory now') + ': <b>' + L.atF + '</b>' : ''}</div>
-       <table><thead><tr><th>${t('Date')}</th><th style="text-align:left">${t('Details')}</th>${fac ? `<th>${t('Sent')}</th><th>${t('Filled back')}</th><th>${t('At factory')}</th>` : `<th>${t('Jars')}</th>`}<th>${t('Rate')}</th><th>${t('Bill')}</th><th>${t('Paid')}</th><th>${t('Balance')}</th></tr></thead><tbody>
-       <tr><td></td><td style="text-align:left">${t('Opening balance')}</td>${fac ? `<td></td><td></td><td>${F.openF}</td>` : '<td></td>'}<td></td><td></td><td></td><td>${owedTxt(F.open)}</td></tr>
-       ${F.rows.filter(r => !r.hide).map(r => `<tr><td>${fmtDate(r.at)}</td><td style="text-align:left">${esc(r.label)}${r.how ? ' · ' + esc(r.how) : ''}${r.note ? ' · ' + esc(r.note) : ''}</td>${fac ? `<td>${r.sent || (r.adj || '')}</td><td>${r.back || ''}</td><td>${r.atF}</td>` : `<td>${r.jars || ''}</td>`}<td>${r.rate ? money(r.rate) : ''}</td><td>${r.bill ? money(r.bill) : ''}</td><td>${r.paid ? money(r.paid) : ''}</td><td>${owedTxt(r.owed)}</td></tr>`).join('')}</tbody></table>`); break; }
+    case 'supPdf': { const L = R.supl; if (!L || L.loading) break; const fac = supKind(L.k) === 'filling'; const F = supFilter(L.rows); const V = vendorById(L.k) || {};
+      const rows = F.rows.filter(r => !r.hide); const tb = rows.reduce((a, r) => a + num(r.bill), 0), tp = rows.reduce((a, r) => a + num(r.paid), 0), tj = rows.reduce((a, r) => a + num(fac ? r.back : r.jars), 0);
+      const close = rows.length ? rows[rows.length - 1].owed : F.open; const from = R.sFromS ? fmtDate(Date.parse(R.sFromS)) : fmtDate(rows[0]?.at || Date.now()); const to = fmtDate(R.sToS ? Date.parse(R.sToS) : Date.now());
+      const bal = v => { v = Math.round(num(v) * 100) / 100; return v > 0 ? `${money(v)} ${t('payable')}` : v < 0 ? `${money(-v)} ${t('advance')}` : money(0); };
+      printHtml(`<style>.st-h{display:flex;justify-content:space-between;gap:16px;margin:4px 0 10px}.st-h h1{margin:0;font-size:20px;letter-spacing:.5px}.st-box{border:1px solid #cfd8e3;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.6}.st-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #cfd8e3;border-radius:6px;margin:8px 0 12px;overflow:hidden}.st-sum div{padding:8px 10px;border-right:1px solid #cfd8e3}.st-sum div:last-child{border-right:0;background:#f1f6fa}.st-sum small{display:block;color:#5b6b7c;font-size:10px;text-transform:uppercase;letter-spacing:.4px}.st-sum b{font-size:14px}.st-tot td{font-weight:700;border-top:2px solid #333;background:#f1f6fa}.st-sign{display:flex;justify-content:space-between;margin-top:46px;font-size:12px}.st-sign div{border-top:1px solid #333;padding-top:4px;width:200px;text-align:center}</style>
+       <div class="st-h"><div><h1>${t('STATEMENT OF ACCOUNT')}</h1><div class="st-box" style="margin-top:6px"><b>${esc(supName(L.k))}</b><br>${esc(supRole(L.k))}${V.phone ? '<br>' + esc(V.phone) : ''}${V.address ? '<br>' + esc(V.address) : ''}</div></div>
+        <div class="st-box" style="min-width:210px"><b>${t('Period')}:</b> ${from} – ${to}<br><b>${t('Date')}:</b> ${fmtDate(Date.now())}<br><b>${t('Prepared by')}:</b> ${esc(me().name || '')}</div></div>
+       <div class="st-sum"><div><small>${t('Opening balance')}</small><b>${bal(F.open)}</b></div><div><small>${fac ? t('Filling bills') : t('Jar bills')} (${tj} ${t('jars')})</small><b>${money(tb)}</b></div><div><small>${t('Paid / adjusted')}</small><b>${money(tp)}</b></div><div><small>${t('Closing balance')}</small><b>${bal(close)}</b></div></div>
+       <table><thead><tr><th>${t('Date')}</th><th style="text-align:left">${t('Particulars')}</th>${fac ? `<th>${t('Sent')}</th><th>${t('Filled back')}</th><th>${t('At factory')}</th>` : `<th>${t('Jars')}</th>`}<th>${t('Rate')}</th><th>${t('Bill')} (Dr)</th><th>${t('Paid')} (Cr)</th><th>${t('Balance')}</th></tr></thead><tbody>
+       <tr><td>${from}</td><td style="text-align:left"><i>${t('Opening balance')}</i></td>${fac ? `<td></td><td></td><td>${F.openF}</td>` : '<td></td>'}<td></td><td></td><td></td><td>${bal(F.open)}</td></tr>
+       ${rows.map(r => `<tr><td>${fmtDate(r.at)}</td><td style="text-align:left">${esc(r.label)}${r.how ? ' · ' + esc(r.how) : ''}${r.note ? `<br><small>${esc(r.note)}</small>` : ''}</td>${fac ? `<td>${r.sent || (r.adj || '')}</td><td>${r.back || ''}</td><td>${r.atF}</td>` : `<td>${r.jars || ''}</td>`}<td>${r.rate ? money(r.rate) : ''}</td><td>${r.bill ? money(r.bill) : ''}</td><td>${r.paid ? money(r.paid) : ''}</td><td>${bal(r.owed)}</td></tr>`).join('')}
+       <tr class="st-tot"><td></td><td style="text-align:left">${t('Total')}</td>${fac ? `<td>${rows.reduce((a, r) => a + num(r.sent), 0)}</td><td>${tj}</td><td></td>` : `<td>${tj}</td>`}<td></td><td>${money(tb)}</td><td>${money(tp)}</td><td>${bal(close)}</td></tr></tbody></table>
+       <p style="font-size:11px;color:#5b6b7c;margin-top:8px">${t('Payable = amount we owe the vendor. Advance = amount we have paid ahead.')}</p>
+       <div class="st-sign"><div>${t('Prepared by')} — ${esc(settings().company || '')}</div><div>${t('Checked / received by')} — ${esc(supName(L.k))}</div></div>`); break; }
     case 'supCsv': { const L = R.supl; if (!L || L.loading) break; const fac = supKind(L.k) === 'filling'; const F = supFilter(L.rows);
       downloadCsv(`supplier_${L.k}.csv`, [fac ? ['Date (AD)', 'Date (BS)', 'Details', 'Paid from', 'Note', 'Jars sent', 'Filled back', 'At factory', 'Rate', 'Bill', 'Paid', 'Balance (− we owe, + advance)'] : ['Date (AD)', 'Date (BS)', 'Details', 'Paid from', 'Note', 'Jars', 'Rate', 'Bill', 'Paid', 'Balance (− we owe, + advance)'],
         fac ? ['', '', 'Opening balance', '', '', '', '', F.openF, '', '', '', -F.open || 0] : ['', '', 'Opening balance', '', '', '', '', '', '', -F.open || 0],
@@ -3948,8 +3978,21 @@ document.addEventListener('click', async e => {
         <div class="f2"><label class="f"><span>${t('Bill book')}</span><select name="billSeries"><option value="inv" ${o.billSeries !== 'chl' ? 'selected' : ''}>${t('Invoice')} (${t('paid')})</option><option value="chl" ${o.billSeries === 'chl' ? 'selected' : ''}>${t('Chalan')} (${t('credit')})</option></select></label>
         <label class="f"><span>${t('Bill no.')}</span><input name="billNo" inputmode="numeric" value="${esc(o.billNo || '')}"></label></div>
         <label class="f"><span>${t('Deposit voucher no.')}</span><input name="depVoucher" value="${esc(o.depVoucher || '')}"></label>`,
-        async f => { const dup = billNoUsed(f.billSeries, f.billNo, o.id); if (dup && !confirm(tf('{b} {n} is already used for {c}. Save anyway?', { b: seriesName(f.billSeries), n: f.billNo, c: (custById(dup.cust) || {}).name || dup.name || '' }))) return false;
-          const r = await post('setBillNo', { id: o.id, billNo: f.billNo, billSeries: f.billSeries, depVoucher: f.depVoucher }); if (r) setTimeout(() => { const x = allOf('orders').find(y => y.id === o.id); if (x) billSheet(x); }, 400); return r; });
+        async f => { const dup = billNoUsed(f.billSeries, f.billNo, o.id);
+          const save = async bump => { const r = await post('setBillNo', { id: o.id, billNo: f.billNo, billSeries: f.billSeries, depVoucher: f.depVoucher, ...(bump ? { bump } : {}) });
+            if (r) { if (bump && bump.billNo) toast(tf('{c} now has {b} {n}. Write that number on its paper bill.', { c: (custById(dup.cust) || {}).name || '', b: seriesName(f.billSeries), n: bump.billNo }), 7000);
+              setTimeout(() => { const x = allOf('orders').find(y => y.id === o.id); if (x) billSheet(x); }, 400); } return r; };
+          if (!dup) return save(null);
+          const dc = (custById(dup.cust) || {}).name || dup.name || '';
+          if (!dup.id || dup.status !== 'delivered') { if (!confirm(tf('{b} {n} is already used for {c}. Save anyway?', { b: seriesName(f.billSeries), n: f.billNo, c: dc }))) return false; return save(null); }
+          const nx = String(nextBillNo(f.billSeries)); const old = (o.billSeries || 'inv') === f.billSeries ? String(o.billNo || '').trim() : '';
+          setTimeout(() => openSheet(tf('{b} {n} is already on another delivery', { b: seriesName(f.billSeries), n: f.billNo }), `
+            <div class="alert warn small">${tf('{b} {n} is now on {c} ({d}, {q} jars). What should {c} get?', { b: seriesName(f.billSeries), n: esc(f.billNo), c: esc(dc), d: fmtDate(dup.deliveredAt || dup.at), q: num(dup.qty) })}</div>
+            <label class="f" style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="how" value="next" checked style="width:20px;height:20px;flex:none"><span style="margin:0"><b>${tf('Give {c} a new number: {n}', { c: esc(dc), n: nx })}</b><br><small class="muted">${t('Use when its paper bill is not written yet: write this number on its paper bill.')}</small></span></label>
+            ${old ? `<label class="f" style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="how" value="swap" style="width:20px;height:20px;flex:none"><span style="margin:0"><b>${tf('Swap: give {c} number {n}', { c: esc(dc), n: esc(old) })}</b><br><small class="muted">${t('Use when the two numbers were simply the wrong way round.')}</small></span></label>` : ''}
+            <label class="f" style="display:flex;gap:10px;align-items:flex-start"><input type="radio" name="how" value="none" style="width:20px;height:20px;flex:none"><span style="margin:0"><b>${t('Remove the number from it (fill later)')}</b><br><small class="muted">${t('It stays without a bill number until you check the paper book.')}</small></span></label>`,
+            g => save({ id: dup.id, billNo: g.how === 'swap' ? old : g.how === 'none' ? '' : nx })), 50);
+          return true; });
       break; }
     case 'billEdit': { const o = allOf('orders').find(x => x.id === id); if (!o) break; closeSheet(); deliverForm(o.cust, null, o); break; }
     case 'dRange': R.dRange = el.dataset.v; render(); break;
@@ -4315,7 +4358,7 @@ async function boot() {
 }
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
 // ---- automatic update: when a new index.html is uploaded to GitHub, every open app switches to it by itself ----
-const BUILD = '2026-12-03d';
+const BUILD = '2026-12-04b';
 async function checkUpdate() {
   if (DEMO || !/^https?:$/.test(location.protocol) || !navigator.onLine) return;
   try {
