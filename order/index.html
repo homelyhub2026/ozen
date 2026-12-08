@@ -279,17 +279,31 @@ async function checkSignup() {
     const d = await db.collection('requests').doc(S.su.id).get(); if (!d.exists) return;
     const x = d.data(); S.su.status = x.status; S.su.reason = x.reason || ''; ls.set('oo_signup', S.su);
     if (x.status === 'accepted' && x.link) {
-      ls.set('oo_token', x.link); ls.set('oo_signup', null); S.su = null; S.token = x.link;
+      ls.set('oo_token', x.link); ls.set('oo_signup', null); S.su = null; S.token = x.link; pinToken(x.link);
       const l = await db.collection('customerLinks').doc(x.link).get();
       if (l.exists && l.data().active !== false) { S.link = l.data(); S.qty = Math.max(1, Math.min(30, +S.link.pkg || 3)); S.view = 'order'; render(); refreshOrders(); }
     } else if (S.view === 'wait') render();
   } catch (e) { console.error(e); }
+}
+// so the installed (home-screen) app opens already knowing this customer: put the order link inside its start address
+async function pinToken(tok) {
+  try {
+    if (!tok || !('URL' in window)) return;
+    const link = document.querySelector('link[rel="manifest"]'); if (!link) return;
+    const r = await fetch(link.href, { cache: 'force-cache' }); const m = await r.json();
+    const base = new URL('./', location.href);
+    m.start_url = new URL('./?c=' + encodeURIComponent(tok), base).href;
+    m.scope = base.href; m.id = base.href;
+    (m.icons || []).forEach(i => { try { i.src = new URL(i.src, link.href).href; } catch (e) {} });
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
+  } catch (e) {}
 }
 async function boot() {
   document.documentElement.lang = S.lang;
   const q = new URLSearchParams(location.search);
   if (q.get('c')) { ls.set('oo_token', q.get('c')); history.replaceState(null, '', location.pathname); }
   S.token = ls.get('oo_token', null);
+  if (S.token) pinToken(S.token);
   const fresh = q.has('new');
   if (fresh) S.view = 'signup';
   else if (S.token && q.has('me')) S.view = 'loading';
